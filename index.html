@@ -1,905 +1,632 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission Dragibonbons – Mission 1 guidée</title>
+<title>Calculs commerciaux LB Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#FFF6EC; --card:#FFFFFF; --ink:#2B2141; --soft:#6B6080;
-  --pink:#E8457C; --pink-l:#FDE3EC; --mint:#1E9C85; --mint-l:#DDF5EF;
-  --yellow:#FFC94A; --yellow-l:#FFF3D1; --lilac:#7A5CD0; --lilac-l:#ECE6FB;
-  --red:#D23B3B; --red-l:#FDE5E5; --line:#EADFD3;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Verdana,"Trebuchet MS",Arial,sans-serif;font-size:18px;line-height:1.6}
-button{font-family:inherit;font-size:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:3px solid var(--line)}
-.stripe{height:8px;background:repeating-linear-gradient(90deg,var(--pink) 0 24px,var(--yellow) 24px 48px,var(--mint) 48px 72px,var(--lilac) 72px 96px)}
-.hbar{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:800;font-size:22px;color:var(--pink);margin-right:auto}
-.brand small{display:block;font-size:13px;color:var(--soft);font-weight:600}
-.score{background:var(--yellow-l);border:2px solid var(--yellow);border-radius:999px;padding:4px 14px;font-weight:700}
-.tool{background:var(--lilac-l);border:2px solid var(--lilac);color:var(--lilac);border-radius:12px;padding:6px 12px;font-weight:700;font-size:16px}
-.steps{max-width:980px;margin:0 auto;padding:0 16px 10px;display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:#F3EEE8;color:var(--soft);font-weight:700}
-.chip.on{background:var(--pink);color:#fff}
-.chip.done{background:var(--mint-l);color:var(--mint)}
-.prog{height:8px;background:#F3EEE8}
-.prog i{display:block;height:100%;background:var(--mint);transition:width .3s}
-main{max-width:980px;margin:0 auto;padding:22px 16px 120px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 6px 0 var(--line)}
-.tag{display:inline-block;background:var(--pink-l);color:var(--pink);font-weight:800;border-radius:10px;padding:2px 12px;font-size:15px;margin-bottom:6px}
-h1{font-family:"Trebuchet MS",Verdana,sans-serif;font-size:30px;line-height:1.25;margin:4px 0 14px}
-h2{font-family:"Trebuchet MS",Verdana,sans-serif;font-size:24px;margin:4px 0 12px}
-.bubble{display:flex;gap:14px;align-items:flex-start;margin:10px 0 18px}
-.avatar{flex:0 0 58px;height:58px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;border:4px solid var(--pink-l)}
-.say{background:var(--pink-l);border-radius:4px 18px 18px 18px;padding:14px 18px;flex:1}
-.say b{color:var(--pink)}
-.speak{background:none;border:none;font-size:20px;padding:0 4px;vertical-align:middle}
-.docs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px;align-items:center}
-.docs span{font-weight:700;color:var(--soft);font-size:16px}
-.docbtn{background:var(--yellow-l);border:2px solid var(--yellow);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px}
-.docbtn:hover{background:var(--yellow)}
-.method{background:var(--lilac-l);border-left:6px solid var(--lilac);border-radius:12px;padding:12px 16px;margin:10px 0 16px}
-.method b.t{color:var(--lilac);display:block;margin-bottom:4px}
-.formula{font-size:26px;font-weight:700;background:#FAF7F3;border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;margin:10px 0}
-.formula input{font-size:26px;font-weight:700;width:170px;text-align:center;border:3px solid var(--lilac);border-radius:12px;padding:4px 8px;color:var(--ink);background:#fff}
-.formula input:focus{outline:4px solid var(--lilac-l)}
-.formula .sm{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:6px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.btn{border:none;border-radius:14px;padding:12px 22px;font-weight:800;font-size:18px}
-.btn.main{background:var(--mint);color:#fff;box-shadow:0 4px 0 #157563}
-.btn.main:active{transform:translateY(2px);box-shadow:0 2px 0 #157563}
-.btn.next{background:var(--pink);color:#fff;box-shadow:0 4px 0 #B3305C}
-.btn.ghost{background:#F3EEE8;color:var(--soft)}
-.btn[disabled]{opacity:.4;cursor:not-allowed}
-.fb{margin-top:14px;border-radius:14px;padding:12px 16px;display:none}
-.fb.show{display:block}
-.fb.ok{background:var(--mint-l);border:2px solid var(--mint)}
-.fb.ko{background:var(--red-l);border:2px solid var(--red)}
-.fb.sol{background:var(--yellow-l);border:2px solid var(--yellow)}
-.opts{display:grid;gap:10px;margin:10px 0}
-.opt{text-align:left;background:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:18px;color:var(--ink)}
-.opt:hover{border-color:var(--lilac)}
-.opt .box{flex:0 0 28px;height:28px;border-radius:8px;border:3px solid var(--line);display:grid;place-items:center;font-weight:900}
-.opt.sel{border-color:var(--lilac);background:var(--lilac-l)}
-.opt.sel .box{background:var(--lilac);border-color:var(--lilac);color:#fff}
-.opt.good{border-color:var(--mint);background:var(--mint-l)}
-.opt.bad{border-color:var(--red);background:var(--red-l)}
-table{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
-th,td{border:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#FAF2E8}
-td.num{text-align:right;white-space:nowrap}
-.hl{background:#FFE36B !important;outline:3px solid #F0B400;position:relative}
-.copy{background:#FBFBFF;border:2px solid var(--lilac-l);border-radius:14px;padding:14px 18px;margin-top:12px}
-.copy b.t{color:var(--lilac)}
-.ok-ic{color:var(--mint);font-weight:900}
-.ko-ic{color:var(--red);font-weight:900}
-ul.easy{padding-left:22px;margin:8px 0} ul.easy li{margin:6px 0}
-.big-emoji{font-size:54px;line-height:1}
-input.name{font-size:22px;padding:10px 14px;border:3px solid var(--line);border-radius:12px;width:100%;max-width:380px}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(43,33,65,.45);display:none;z-index:50;padding:20px;overflow:auto}
-.modal.show{display:block}
-.mbox{background:#fff;max-width:820px;margin:20px auto;border-radius:20px;padding:22px;border:3px solid var(--yellow);position:relative}
-.mbox h3{margin:0 0 10px;font-size:20px}
-.mclose{position:absolute;top:12px;right:12px;background:var(--pink);color:#fff;border:none;border-radius:10px;padding:6px 12px;font-weight:800}
-.dochead{display:inline-block;background:var(--ink);color:#fff;padding:2px 10px;border-radius:6px;font-weight:800;margin-right:6px}
-.src{font-size:13px;color:var(--soft);font-style:italic;text-align:right}
-.tip{background:var(--yellow-l);border-radius:10px;padding:8px 12px;font-size:16px;margin:8px 0}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cols2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(max-width:700px){.cols3,.cols2{grid-template-columns:1fr}h1{font-size:24px}.formula{font-size:20px}.formula input{font-size:20px;width:130px}}
-.post{border:2px solid #DDE3EE;border-radius:12px;padding:12px;font-size:16px;background:#FAFCFF}
-.post .who{font-weight:800;color:#3B5998}
-.post .stats{color:var(--soft);font-size:14px;margin-top:6px}
-.supp{border:2px solid var(--line);border-radius:12px;padding:10px;font-size:15px}
-.supp h4{margin:0 0 6px;font-size:17px}
-.supp div{padding:2px 4px;border-radius:6px}
-.glo dt{font-weight:800;color:var(--pink);margin-top:10px}
-.glo dd{margin:2px 0 0 0}
-.piste{background:var(--mint-l);border-left:6px solid var(--mint);border-radius:12px;padding:12px 16px;margin:10px 0 16px}
-.piste b.t{color:var(--mint);display:block;margin-bottom:4px}
-.answer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:22px;font-weight:700;background:#FAF7F3;border:2px dashed var(--line);border-radius:16px;padding:16px}
-.answer input{font-size:24px;font-weight:700;width:170px;text-align:center;border:3px solid var(--lilac);border-radius:12px;padding:4px 8px;color:var(--ink)}
-.answer .btn{margin-left:auto}
-.small-tip{font-size:14px;color:var(--soft);margin:6px 0 4px}
-.cps{display:grid;gap:10px;margin-top:14px}
-.cpbtn{justify-self:start;background:#fff;border:3px dashed var(--lilac);color:var(--lilac);border-radius:14px;padding:10px 16px;font-weight:800;font-size:16px}
-.cpbtn:hover{background:var(--lilac-l)}
-.cpbtn small{font-weight:600;color:var(--soft)}
-.qm{display:inline-block;min-width:80px;border-bottom:4px solid var(--lilac);color:var(--lilac)}
-details.cpdet{margin-top:10px} details.cpdet summary{cursor:pointer;display:inline-block;border:3px dashed var(--lilac);color:var(--lilac);border-radius:14px;padding:10px 16px;font-weight:800;font-size:16px}
-/* calculator */
-#calc{position:fixed;right:16px;bottom:16px;z-index:40;width:250px;background:var(--ink);border-radius:18px;padding:12px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-#calc.show{display:block}
-#calc .scr{background:#F3FFF9;border-radius:10px;padding:8px 10px;text-align:right;font-size:22px;font-weight:700;min-height:44px;word-break:break-all;margin-bottom:8px}
-#calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#calc .keys button{border:none;border-radius:10px;padding:10px 0;font-weight:800;font-size:18px;background:#fff}
-#calc .keys .op{background:var(--yellow)}
-#calc .keys .eq{background:var(--mint);color:#fff}
-#calc .keys .c{background:var(--pink);color:#fff}
-#calc .top{display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:14px;margin-bottom:6px}
-#calc .top button{background:none;border:none;color:#fff;font-size:18px}
-.print-only{display:none}
-@media print{
-  header,#calc,.btns,.modal,.no-print{display:none !important}
-  body{background:#fff;font-size:12pt}
-  .card{box-shadow:none;border:none;padding:0}
-  .print-only{display:block}
-}
+/* VOICE: classe vivante, consignes nettes et rassurantes pour des élèves en difficulté
+   IDEA: l'étiquette de prix et le ticket de caisse du LB Shop
+   PICTURE: étiquettes prix suspendues (−20 %, HT→TTC, ×0,85) dans le bandeau rouge
+   COLOUR and TYPE: rouge soldes dominant, vert sapin en appui, jaune pastille en accent ; Barlow Condensed + Barlow
+   LAYOUT: bandeau, onglets d'activités, une activité à la fois, cartes question en colonne, outils flottants déplaçables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1716,#f6eee9);--red:light-dark(#c8102e,#ff6b7d);--band:light-dark(#c8102e,#6e0c1b);--green:light-dark(#0f5a3c,#62d6a3);--yel:#ffd23f;--card:light-dark(#f7f3f1,#211a18);--line:light-dark(#e3d9d5,#3b302d);--muted:light-dark(#6b5f5b,#bcaea8);--help:light-dark(#eef6f1,#16271f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:80px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{font-size:18px;max-width:34em;margin:.2em 0 1em}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.tags{width:100%;height:auto;max-height:300px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+nav a[aria-current=page]{background:var(--red);color:#fff}
+.right{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
+.score{font-family:"Barlow Condensed";font-size:20px;background:var(--yel);color:#1d1716;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.saved{font-size:13px;color:var(--green);font-weight:700;white-space:nowrap}
+section[data-v]{display:none}section[data-v].on{display:block}
+.lead{font-size:18px;max-width:42em;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.meta span{border:1.5px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600}
+details.ex{background:var(--help);border-radius:14px;padding:4px 18px;margin:0 0 16px}
+details.ex summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--green)}
+details.ex p{margin:.3em 0 .7em}
+.coef{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.coef span{background:var(--bg);border-radius:8px;padding:4px 10px;font-weight:600;white-space:nowrap}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border-radius:14px;padding:16px 18px;margin:0 0 12px;border-left:6px solid transparent}
+.q.ok{border-left-color:var(--green)}.q.ko{border-left-color:var(--red)}
+.qn{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 20px "Barlow Condensed"}
+.q.ok .qn{background:var(--green)}
+.qt{margin:0 0 4px;font-weight:600;font-size:17.5px}.ctx{margin:0 0 8px;color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.inp{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding-right:10px}
+.inp:focus-within{border-color:var(--red)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.inp input{border:0;outline:0;padding:10px 12px;width:9em;background:transparent;min-height:44px}
+.inp b{color:var(--muted)}
+select,.txt{border:2px solid var(--line);border-radius:10px;padding:10px;min-height:44px;max-width:100%}
+button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:10px;padding:8px 16px}
+.btn{background:var(--red);color:#fff;border:0}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.aid{background:var(--help);color:var(--green);border:2px solid transparent}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;background:var(--bg)}
+.opts label:has(input:checked){border-color:var(--red)}
+.help{display:none;background:var(--help);border-radius:10px;padding:8px 12px;margin-top:8px}
+.help.on{display:block}.help b{color:var(--green)}
+.pc{border-collapse:collapse;margin:8px 0;background:var(--bg);font-weight:600}
+.pc th,.pc td{border:2px solid var(--green);padding:6px 14px;text-align:center}.pc th{font-size:14px}
+.lock{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lock input{width:8em;letter-spacing:.3em;text-align:center}
+.pro[hidden],.lock[hidden]{display:none}
+.cls details{font-size:14px;color:var(--muted)}.cls summary{cursor:pointer;color:var(--ink);font-weight:700}
+.cls tr.me td:first-child{font-style:italic}
+.fb{margin:8px 0 0;font-weight:600}.fb.good{color:var(--green)}.fb.bad{color:var(--red)}
+.ans{display:none;margin:8px 0 0;font-size:14px;background:var(--yel);color:#1d1716;border-radius:8px;padding:4px 10px;width:fit-content}
+body.prof .ans{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan time{font:700 22px "Barlow Condensed";color:var(--red);white-space:nowrap}
+.memo{margin:0;padding-left:1.1em}.memo li{margin:4px 0}
+code{font-family:inherit;font-weight:700;background:var(--bg);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.flash{background:var(--band);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px);text-align:center}
+.flash .big{font:700 clamp(30px,5vw,48px)/1.1 "Barlow Condensed";margin:12px 0 18px;text-wrap:balance}
+.flash .top{font:700 22px "Barlow Condensed"}
+.flash .inp{background:#fff;border-color:#fff;display:inline-flex}.flash .inp input{color:#1d1716;font-size:22px;width:7em}.flash .inp b{color:#6b5f5b}
+.flash .btn{background:var(--yel);color:#1d1716}.flash .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.flash .row{justify-content:center}
+.flash.ok{box-shadow:0 0 0 6px var(--green) inset}.flash.ko{box-shadow:0 0 0 6px var(--yel) inset}
+.flash .msg{min-height:1.6em;font-weight:700;margin-top:12px;font-size:18px}
+.code{display:flex;gap:8px;justify-content:center;margin:10px 0 18px}
+.code span{width:clamp(40px,9vw,60px);aspect-ratio:3/4;border-radius:10px;background:var(--bg);border:2px dashed var(--line);display:grid;place-items:center;font:700 clamp(24px,5vw,38px) "Barlow Condensed";color:var(--green)}
+.code span.on{border-style:solid;border-color:var(--green)}
+.invoice{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}
+.invoice td,.invoice th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.invoice .n{text-align:right;white-space:nowrap}
+.cascade{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;font-weight:600}
+.cascade span{background:var(--bg);border-radius:8px;padding:4px 10px;white-space:nowrap}.cascade i{font-style:normal;color:var(--muted);white-space:nowrap}
+.voc{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 12px;align-items:center}
+.voc b{font-family:"Barlow Condensed";font-size:20px}
+.done-msg{display:none;background:var(--green);color:#fff;border-radius:12px;padding:14px 18px;font-weight:700;text-align:center}
+.done-msg.on{display:block}
+.bars .r{display:grid;grid-template-columns:11em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0}
+.bars .t{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}
+.bars .v{text-align:right;font-weight:700;white-space:nowrap}
+.check{list-style:none;padding:0}.check label{display:flex;gap:10px;align-items:center;min-height:40px}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scroll{overflow-x:auto}
+.cls{width:100%;border-collapse:collapse;font-size:15px}.cls th,.cls td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.cls .n{text-align:right;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{color:var(--muted);font-size:14px}
+/* outils flottants */
+.dock{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:8px}
+.dock button{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.dock .b1{background:var(--ink);color:var(--bg);border:0}.dock .b2{background:var(--yel);color:#1d1716;border:0}
+.panel{position:fixed;z-index:30;right:16px;bottom:76px;width:290px;max-width:calc(100vw - 24px);background:var(--bg);border:2px solid var(--ink);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+.panel[hidden]{display:none}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 14px;cursor:grab;touch-action:none;user-select:none;font:700 19px "Barlow Condensed"}
+.ph:active{cursor:grabbing}
+.ph button{background:transparent;color:var(--bg);border:0;font-size:24px;padding:0 12px}
+.scr{padding:10px 14px;text-align:right;background:var(--card)}
+#cExp{min-height:22px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+#cRes{font:700 34px "Barlow Condensed";overflow-wrap:anywhere}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px}
+.keys button{padding:0;min-height:48px;font-size:20px;background:var(--card);color:var(--ink);border:0}
+.keys .op{background:var(--help);color:var(--green)}.keys .eq{background:var(--red);color:#fff}.keys .cl{color:var(--red)}
+#cIns{margin:0 10px 10px;width:calc(100% - 20px);background:var(--yel);color:#1d1716;border:0;font-size:15px}
+#memo{width:360px}#memo .body{padding:12px 16px;max-height:min(60vh,460px);overflow:auto;font-size:15px}
+#memo h3{font-size:19px;margin:.6em 0 .3em}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.tags{max-height:200px}.plan li{grid-template-columns:1fr;gap:0}.voc{grid-template-columns:1fr}.bars .r{grid-template-columns:minmax(0,1fr) 4.5em}.bars .t{grid-column:1/-1;order:3}.saved{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.sw{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}
 </style>
 </head>
 <body>
-<header>
-  <div class="stripe"></div>
-  <div class="hbar">
-    <div class="brand">🍬 Mission Dragibonbons<small>Bac Pro MCV – Mission 1, pas à pas</small></div>
-    <span class="score" id="score">🍬 0 bonbon</span>
-    <button class="tool" onclick="toggleCalc()">🧮 Calculatrice</button>
-    <button class="tool" onclick="openGlossary()">📖 Lexique</button>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Les calculs de Noël au LB Shop</h1>
+   <p>Une séance d'environ 1 h 45 pour s'entraîner aux calculs commerciaux sur des situations du magasin : TVA, prix HT et TTC, réductions, remises successives, offres promotionnelles et facture.</p>
+   <div class="pills"><span class="pill">1re Bac Pro MCV A</span><span class="pill">Calculatrice intégrée</span><span class="pill">Aides à chaque question</span><span class="pill">Sauvegarde automatique</span></div>
   </div>
-  <div class="steps" id="chips"></div>
-  <div class="prog"><i id="bar" style="width:0"></i></div>
+  <svg class="tags" viewBox="0 0 380 260" role="img" aria-label="Étiquettes de prix suspendues">
+   <path d="M0 18 Q190 58 380 18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+   <g class="sw"><line x1="70" y1="30" x2="70" y2="62" stroke="#fff" stroke-width="2"/>
+    <g transform="rotate(-6 70 62)"><rect x="18" y="62" width="104" height="132" rx="14" fill="#ffd23f"/><rect x="18" y="170" width="104" height="24" fill="#000" opacity=".08"/><circle cx="70" cy="80" r="7" fill="#c8102e"/><text x="70" y="140" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="42" fill="#1d1716">−20 %</text></g></g>
+   <g class="sw" style="animation-delay:-1s"><line x1="190" y1="38" x2="190" y2="70" stroke="#fff" stroke-width="2"/>
+    <g transform="rotate(4 190 70)"><rect x="128" y="70" width="124" height="150" rx="14" fill="#fff"/><rect x="128" y="196" width="124" height="24" fill="#000" opacity=".06"/><circle cx="190" cy="88" r="7" fill="#c8102e"/><text x="190" y="135" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="26" fill="#6b5f5b">35,00 € HT</text><text x="190" y="175" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="34" fill="#c8102e">42,00 € TTC</text></g></g>
+   <g class="sw" style="animation-delay:-2s"><line x1="315" y1="30" x2="315" y2="58" stroke="#fff" stroke-width="2"/>
+    <g transform="rotate(7 315 58)"><rect x="265" y="58" width="100" height="120" rx="14" fill="#0f5a3c"/><circle cx="315" cy="76" r="7" fill="#fff"/><text x="315" y="132" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="38" fill="#fff">× 0,85</text></g></g>
+  </svg>
+ </div>
 </header>
 
-<main><div class="card" id="screen"></div></main>
+<nav aria-label="Activités"><div class="in" id="nav">
+ <a href="#accueil">Déroulé</a><a href="#flash">Échauffement</a><a href="#ht-ttc">HT / TTC</a><a href="#remises">Remises successives</a><a href="#offres">Meilleure offre</a><a href="#facture">Mission facture</a><a href="#bilan">Bilan</a>
+ <span class="right"><span class="saved" id="saved" aria-live="polite"></span><span class="score" id="score">0 / 64 pts</span></span>
+</div></nav>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="mbox"><button class="mclose" onclick="closeModal()">✕ Fermer</button><div id="mcontent"></div></div>
+<main class="band"><div class="wrap">
+
+<section data-v="accueil">
+ <div class="card" style="margin-bottom:16px">
+  <h2>Avant de commencer</h2>
+  <div class="row"><label for="name"><b>Écris ton prénom et ton nom :</b></label><input class="txt" id="name" autocomplete="off" placeholder="Prénom Nom"></div>
+  <p class="ctx" style="margin-top:8px">Ton travail s'enregistre tout seul, à chaque réponse. Tu peux fermer la page et revenir plus tard : tu reprendras où tu en étais. Les boutons <b>Calculatrice</b> et <b>Mémo</b> en bas à droite sont toujours disponibles ; tu peux les déplacer en attrapant leur barre noire.</p>
+ </div>
+ <div class="grid2">
+  <div class="card">
+   <h2>Déroulé de la séance</h2>
+   <ol class="plan">
+    <li><time>0:00 – 0:10</time><div><b>Échauffement</b> : 10 petites questions de pourcentages, à ton rythme.</div></li>
+    <li><time>0:10 – 0:30</time><div><b>Étiquettes HT / TTC</b> : la TVA à 20 % et à 5,5 % dans les rayons du LB Shop.</div></li>
+    <li><time>0:30 – 0:50</time><div><b>Le piège des remises successives</b> : pourquoi −20 % puis −10 % ne font pas −30 %.</div></li>
+    <li><time>0:50 – 1:10</time><div><b>Quelle est la meilleure offre ?</b> : conseiller le client entre deux promotions.</div></li>
+    <li><time>1:10 – 1:35</time><div><b>Mission facture</b> : chaque bon calcul révèle une lettre du code secret.</div></li>
+    <li><time>1:35 – 1:45</time><div><b>Bilan</b> : score et auto-évaluation.</div></li>
+   </ol>
+  </div>
+  <div class="card">
+   <h2>Comment ça marche ?</h2>
+   <ul class="memo">
+    <li>Écris ta réponse avec une virgule (ex. <code>12,50</code>), sans le € ni le %.</li>
+    <li>Bloqué(e) ? Clique sur <b>Aide 1 : la méthode</b>, puis si besoin sur <b>Aide 2 : le calcul à faire</b> ou <b>Aide 3 : produit en croix</b>. Les aides ne font pas perdre de points.</li>
+    <li>Chaque question rapporte 2 points au premier essai, 1 point au deuxième. Au troisième essai, la correction s'affiche pour que tu comprennes.</li>
+    <li>Chaque activité commence par un <b>exemple résolu</b> : lis-le d'abord.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Espace enseignant</h3>
+  <form class="lock" id="lockForm"><label for="pin">Code d'accès</label><input class="txt" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><button class="btn">Déverrouiller</button><span class="fb bad" id="pinFb" aria-live="polite"></span></form>
+  <div class="pro" id="pro" hidden>
+   <p>Le <b>mode prof</b> affiche, sous chaque question, la bonne réponse et le calcul, pour la correction collective au vidéoprojecteur.</p>
+   <div class="tools"><button class="ghost" id="profBtn" aria-pressed="false">Activer le mode prof</button><button class="ghost" id="lockBtn">Verrouiller</button></div>
+   <h3 style="margin-top:20px">Résultats des élèves</h3>
+   <p class="ctx" id="clsInfo">Chargement…</p>
+   <div class="scroll"><table class="cls"><thead><tr><th>Élève</th><th class="n">Échauff.</th><th class="n">HT/TTC</th><th class="n">Remises</th><th class="n">Offres</th><th class="n">Facture</th><th class="n">Total</th><th class="n">Dernière activité</th></tr></thead><tbody id="clsBody"></tbody></table></div>
+   <div class="tools"><button class="ghost" id="clsRefresh">Actualiser</button></div>
+   <p class="ctx">Seuls les élèves qui ouvrent la page <b>connectés à leur compte Claude</b>, avec un accès <b>Contributeur</b> (menu Partager), apparaissent ici. Un élève qui travaille sans être connecté garde son travail sur son ordinateur : demandez-lui alors son bilan avec le bouton « Copier mon bilan ».</p>
+  </div>
+  <div class="tools"><button class="ghost" id="resetBtn">Effacer mes réponses</button></div>
+ </div>
+</section>
+
+<section data-v="flash">
+ <h2>Échauffement : les pourcentages faciles</h2>
+ <p class="lead">10 questions, sans chrono. Essaie d'abord de calculer de tête ; tu peux utiliser l'astuce ou la calculatrice si tu en as besoin. Ton meilleur score compte.</p>
+ <div class="flash" id="flash">
+  <div class="top" id="fCount">Prêt(e) ?</div>
+  <div class="big" id="fQ">Clique sur « Commencer » quand tu es prêt(e).</div>
+  <div id="fForm" hidden>
+   <div class="row"><span class="inp"><label class="sr" for="fIn">Réponse</label><input id="fIn" inputmode="decimal" autocomplete="off"><b id="fU"></b></span><button class="btn" id="fOk">Valider</button><button class="ghost" id="fTip">Astuce</button></div>
+  </div>
+  <div class="row"><button class="btn" id="fStart">Commencer</button><button class="btn" id="fNext" hidden>Question suivante</button></div>
+  <div class="msg" id="fMsg" aria-live="polite"></div>
+ </div>
+</section>
+
+<section data-v="ht-ttc">
+ <h2>Étiquettes HT / TTC</h2>
+ <p class="lead">Tu prépares les étiquettes des rayons pour Noël. Vêtements, jouets, bijoux, déco et beauté : TVA à 20 %. Alimentaire : TVA à 5,5 %.</p>
+ <div class="meta"><span>20 minutes</span><span>14 points</span></div>
+ <details class="ex"><summary>Exemple résolu : lis-moi d'abord</summary>
+  <p><b>HT</b> = hors taxes (prix sans la TVA). <b>TTC</b> = toutes taxes comprises (le prix que paie le client).</p>
+  <div class="coef"><span>TVA 20 % → × 1,20</span><span>TVA 5,5 % → × 1,055</span></div>
+  <p>Un jouet coûte <b>20 € HT</b>, TVA 20 %.<br>Prix TTC = 20 × 1,20 = <b>24 €</b>.<br>Montant de la TVA = 24 − 20 = <b>4 €</b>.<br>Dans l'autre sens : HT = 24 ÷ 1,20 = <b>20 €</b>.</p>
+  <p>Retiens : HT → TTC, on <b>multiplie</b>. TTC → HT, on <b>divise</b>.</p>
+  <p><b>Autre méthode : le produit en croix.</b> Avec une TVA à 20 %, 100 € HT deviennent 120 € TTC.</p>
+  <table class="pc"><tr><th>Prix HT</th><th>Prix TTC</th></tr><tr><td>100</td><td>120</td></tr><tr><td>20</td><td>?</td></tr></table>
+  <p>? = 20 × 120 ÷ 100 = <b>24 €</b>. On multiplie en diagonale, puis on divise par le nombre qui reste.</p>
+ </details>
+ <div id="q-ttc"></div>
+</section>
+
+<section data-v="remises">
+ <h2>Le piège des remises successives</h2>
+ <p class="lead">Pendant les fêtes, les réductions s'empilent : soldes, carte fidélité, coupon… Attention, les pourcentages ne s'additionnent pas !</p>
+ <div class="meta"><span>20 minutes</span><span>14 points</span></div>
+ <details class="ex"><summary>Exemple résolu : lis-moi d'abord</summary>
+  <p>Pour enlever un pourcentage, on multiplie par un <b>coefficient</b> :</p>
+  <div class="coef"><span>−10 % → × 0,90</span><span>−15 % → × 0,85</span><span>−20 % → × 0,80</span><span>−25 % → × 0,75</span><span>−30 % → × 0,70</span><span>−50 % → × 0,50</span></div>
+  <p>Un article à <b>100 €</b> : remise de 20 % puis de 10 %.<br>1re remise : 100 × 0,80 = <b>80 €</b>.<br>2e remise, <b>sur 80 € et pas sur 100 €</b> : 80 × 0,90 = <b>72 €</b>.<br>Réduction totale : 100 − 72 = 28 €, donc <b>28 %</b> (et pas 30 %).</p>
+  <p>Raccourci : 0,80 × 0,90 = 0,72 → on paie 72 % du prix.</p>
+  <p><b>Avec le produit en croix :</b> après −20 %, un article à 100 € coûte 80 €.</p>
+  <table class="pc"><tr><th>Prix avant</th><th>Prix après −20 %</th></tr><tr><td>100</td><td>80</td></tr><tr><td>100</td><td>?</td></tr></table>
+  <p>Ici ? = 80. Puis on refait un tableau pour la 2e remise (100 → 90) avec 80 € comme nouveau prix de départ.</p>
+ </details>
+ <div id="q-rem"></div>
+</section>
+
+<section data-v="offres">
+ <h2>Quelle est la meilleure offre ?</h2>
+ <p class="lead">Un client hésite entre deux promotions. Choisis l'offre la plus avantageuse pour lui, puis indique le prix qu'il paiera. Tous les prix sont TTC.</p>
+ <div class="meta"><span>20 minutes</span><span>Jeu de rôle possible en binôme : vendeur / client</span><span>10 points</span></div>
+ <details class="ex"><summary>Exemple résolu : lis-moi d'abord</summary>
+  <p>Méthode : <b>1.</b> je calcule le prix avec l'offre A. <b>2.</b> je calcule le prix avec l'offre B. <b>3.</b> le prix le plus petit est la meilleure offre.</p>
+  <p>Exemple : 2 écharpes à 10 €.<br>Offre A « le 2e à −50 % » : 10 + 5 = <b>15 €</b>.<br>Offre B « −20 % sur tout » : 20 × 0,80 = <b>16 €</b>.<br>15 € &lt; 16 € → l'offre A est la meilleure.</p>
+  <p>« 3 pour le prix de 2 » : on paie seulement 2 articles.</p>
+ </details>
+ <div id="q-off"></div>
+</section>
+
+<section data-v="facture">
+ <h2>Mission facture : trouve le code secret</h2>
+ <p class="lead">L'école maternelle « Les Lutins » commande des jouets pour son arbre de Noël. Établis la facture étape par étape. Tu peux faire les étapes dans l'ordre que tu veux : chaque étape donne le montant de départ, et chaque bonne réponse révèle une lettre du code.</p>
+ <div class="meta"><span>25 minutes</span><span>16 points</span></div>
+ <details class="ex"><summary>Le chemin de la facture : lis-moi d'abord</summary>
+  <div class="cascade"><span>Montant brut HT</span><i>− remises →</i><span>Net commercial</span><i>− escompte →</i><span>Net financier</span><i>+ TVA →</i><span>Net à payer TTC</span></div>
+  <p>Chaque remise se calcule sur le montant <b>précédent</b>. La TVA se calcule à la fin, sur le net financier.</p>
+ </details>
+ <div class="grid2">
+  <div class="card">
+   <h3>Bon de commande</h3>
+   <div class="scroll"><table class="invoice">
+    <thead><tr><th>Article</th><th class="n">Qté</th><th class="n">PU HT</th></tr></thead>
+    <tbody><tr><td>Puzzle en bois 24 pièces</td><td class="n">12</td><td class="n">15,00 €</td></tr>
+    <tr><td>Peluche renne</td><td class="n">8</td><td class="n">22,50 €</td></tr>
+    <tr><td>Jeu de construction</td><td class="n">6</td><td class="n">40,00 €</td></tr></tbody>
+   </table></div>
+   <p class="ctx">Conditions : remise de 10 % (grosse commande), puis remise de 5 % (client fidèle), escompte de 2 % pour paiement comptant, TVA 20 %.</p>
+  </div>
+  <div class="card">
+   <h3>Code secret</h3>
+   <div class="code" id="code"></div>
+   <div class="done-msg" id="codeDone">Mission accomplie : la facture est prête à être envoyée !</div>
+  </div>
+ </div>
+ <div id="q-fac" style="margin-top:16px"></div>
+ <div class="card" style="margin-top:16px">
+  <h3>Bonus vocabulaire : associe chaque réduction à sa définition</h3>
+  <div class="voc" id="voc"></div>
+  <div class="tools"><button class="btn" id="vocBtn">Vérifier</button><button class="aid" id="vocAid">Aide</button></div>
+  <p class="help" id="vocHelp"><b>Aide :</b> la <b>remise</b> récompense une grosse quantité, le <b>rabais</b> compense un problème (défaut, retard), la <b>ristourne</b> est calculée en fin d'année sur ce que le client a acheté, l'<b>escompte</b> récompense un paiement rapide.</p>
+  <p class="fb" id="vocFb" aria-live="polite"></p>
+ </div>
+</section>
+
+<section data-v="bilan">
+ <h2>Bilan de la séance</h2>
+ <div class="grid2">
+  <div class="card"><h3>Mes résultats</h3><div class="bars" id="bars"></div></div>
+  <div class="card"><h3>Je me suis senti(e) capable de…</h3><ul class="check" id="auto"></ul></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Garder une trace</h3>
+  <p class="ctx">Ton travail est déjà enregistré automatiquement. Tu peux aussi copier ton bilan pour le coller dans ton ENT ou ton cahier numérique.</p>
+  <div class="tools"><button class="btn" id="copyBtn">Copier mon bilan</button></div>
+  <p class="fb" id="copyFb" aria-live="polite"></p>
+ </div>
+</section>
+
+</div></main>
+<footer class="band"><div class="wrap">Situations fictives créées pour la séance, inspirées des rayons du LB Shop.</div></footer>
+
+<div class="dock"><button class="b2" id="memoBtn" aria-expanded="false">Mémo</button><button class="b1" id="calcBtn" aria-expanded="false">Calculatrice</button></div>
+
+<div class="panel" id="calc" hidden role="dialog" aria-label="Calculatrice">
+ <div class="ph" data-drag>Calculatrice <button data-close="calc" aria-label="Fermer la calculatrice">×</button></div>
+ <div class="scr"><div id="cExp"></div><div id="cRes" aria-live="polite">0</div></div>
+ <div class="keys" id="keys"></div>
+ <button id="cIns">Mettre le résultat dans ma réponse</button>
 </div>
 
-<div id="calc">
-  <div class="top"><span>🧮 Calculatrice</span><button onclick="toggleCalc()">✕</button></div>
-  <div class="scr" id="cscr">0</div>
-  <div class="keys">
-    <button class="c" onclick="ck('C')">C</button><button onclick="ck('back')">⌫</button><button class="op" onclick="ck('/')">÷</button><button class="op" onclick="ck('*')">×</button>
-    <button onclick="ck('7')">7</button><button onclick="ck('8')">8</button><button onclick="ck('9')">9</button><button class="op" onclick="ck('-')">−</button>
-    <button onclick="ck('4')">4</button><button onclick="ck('5')">5</button><button onclick="ck('6')">6</button><button class="op" onclick="ck('+')">+</button>
-    <button onclick="ck('1')">1</button><button onclick="ck('2')">2</button><button onclick="ck('3')">3</button><button class="eq" onclick="ck('=')" style="grid-row:span 2">=</button>
-    <button onclick="ck('0')" style="grid-column:span 2">0</button><button onclick="ck('.')">,</button>
-  </div>
+<div class="panel" id="memo" hidden role="dialog" aria-label="Mémo">
+ <div class="ph" data-drag>Mémo des formules <button data-close="memo" aria-label="Fermer le mémo">×</button></div>
+ <div class="body">
+  <h3>TVA</h3>
+  <ul class="memo"><li>TTC = HT × 1,20 (ou × 1,055 en alimentaire)</li><li>HT = TTC ÷ 1,20 (ou ÷ 1,055)</li><li>TVA = TTC − HT</li></ul>
+  <h3>Réductions</h3>
+  <ul class="memo"><li>Prix réduit = prix × coefficient</li><li>−10 % → × 0,90 · −20 % → × 0,80 · −25 % → × 0,75 · −30 % → × 0,70</li><li>Remises successives : on applique la 2e sur le nouveau prix</li><li>Prix de départ = prix réduit ÷ coefficient</li><li>Taux de réduction = (ancien − nouveau) ÷ ancien × 100</li></ul>
+  <h3>Produit en croix</h3>
+  <table class="pc"><tr><th>Référence</th><th>Ma situation</th></tr><tr><td>100</td><td>120</td></tr><tr><td>35</td><td>?</td></tr></table>
+  <ul class="memo"><li>? = 35 × 120 ÷ 100</li><li>On multiplie en diagonale, on divise par le nombre qui reste</li><li>TVA 20 % : 100 HT → 120 TTC · −20 % : 100 → 80</li></ul>
+  <h3>Calcul de tête</h3>
+  <ul class="memo"><li>10 % : on divise par 10</li><li>50 % : la moitié · 25 % : le quart</li><li>1 % : on divise par 100</li></ul>
+  <h3>Mots à connaître</h3>
+  <ul class="memo"><li><b>HT</b> : hors taxes · <b>TTC</b> : toutes taxes comprises</li><li><b>Coefficient</b> : le nombre par lequel on multiplie</li><li>Arrondir un prix au centime : 2 chiffres après la virgule</li></ul>
+ </div>
 </div>
 
 <script>
-/* ================= DOCUMENTS ================= */
-const DOCS = {
-CTX:{t:"Le contexte professionnel", h:`
-<p><b>Dragibonbons</b> – 33 rue d'Hérambault – 62170 Montreuil-sur-Mer</p>
-<p>Dragibonbons est une enseigne française créée par <b>Sabrina Leblond</b>. Elle est spécialisée dans la vente de friandises telles que les bonbons, les dragées*, les sucettes… en vrac ou en sachet. Le magasin a ouvert en décembre 2013 à Montreuil-sur-Mer dans le Pas-de-Calais (62).</p>
-<p>La boutique colorée avec un vaste choix de bonbons, de chocolats et de confiseries est devenue un lieu incontournable pour les gourmands, petits et grands, dans la rue piétonne de la ville. On y trouve également des glaces à la vente à partir du mois d'avril et jusqu'à la fin du mois de septembre.</p>
-<p>L'enseigne est présente sur le réseau social Facebook et développe activement sa communauté notamment grâce aux contenus visuels gourmands. La responsable de l'enseigne, Sabrina Leblond, partage régulièrement des contenus avec ses abonnés.</p>
-<p>Sabrina s'interroge sur un changement de fournisseur de dragées pour mieux répondre aux attentes de ses clients.</p>
-<p>Vous travaillez comme <b>conseiller de vente</b> dans la boutique Dragibonbons depuis quelques mois. Sabrina vous confie plusieurs missions autour des opérations préalables à la vente des produits, de l'attractivité commerciale et du développement de la clientèle.</p>
-<p style="font-size:15px">* Confiserie constituée d'une amande ou de chocolat enrobée d'une fine couche de sucre.</p>`},
-M1:{t:"Mission 1 – la situation", h:`
-<p>Nous sommes au mois de mars, Sabrina souhaite préparer la période printanière propice à l'organisation des mariages qui représentent une opportunité de vente non négligeable pour les dragées. Elle réalise habituellement une commande de <b>40 kg</b> de dragées composée de <b>20 kg de dragées au chocolat</b> et <b>20 kg de dragées aux amandes</b> classiques.</p>
-<p>Elle souhaite changer de fournisseur pour référencer des dragées aux <b>amandes Avola</b> (amandes de qualité supérieure récoltée en Sicile).</p>
-<p>Afin d'optimiser la gestion de ses stocks tout en maintenant des coûts d'achat les plus bas possible pour ne pas diminuer sa marge, il est nécessaire que Sabrina soit <b>livrée au plus tard 7 jours après la commande</b>.</p>`},
-A1:{t:"Ressource A1 – Tarifs HT 2026 : Fournisseur BRAQUIER", h:`
-<table><tr><th>Désignation</th><th>Unité de vente</th><th>Prix</th></tr>
-<tr><td rowspan="3"><b>Princesse (Avola 36/37)<br>Origine SICILE</b></td><td data-hl="a1-200">Sachet confiseur 200 g</td><td class="num" data-hl="a1-200">14,65 €</td></tr>
-<tr><td data-hl="a1-500">Sachet confiseur 500 g</td><td class="num" data-hl="a1-500">34,20 €</td></tr>
-<tr><td data-hl="a1-1kg">Boîte illustrée 1 kilo</td><td class="num" data-hl="a1-1kg">62,80 €</td></tr>
-<tr><th>Désignation</th><th>Unité de vente</th><th>Prix</th></tr>
-<tr><td rowspan="3"><b>Chocolat noir 70 % cacao</b><br>(380 pièces environ au kilo)</td><td>Sachet confiseur 200 g</td><td class="num">11,55 €</td></tr>
-<tr><td>Sachet confiseur 500 g</td><td class="num">25,40 €</td></tr>
-<tr><td>Boîte illustrée 1 kilo</td><td class="num">45,20 €</td></tr></table>
-<p class="src">Source : dragées Braquier</p>`},
-A2:{t:"Ressource A2 – Tarifs HT 2026 : Fournisseur GIRARD", h:`
-<p><b>MAISON GIRARD</b> – Fabrication française – Ouvert du mardi au samedi de 10 h à 19 h</p>
-<table><tr><th>Réf</th><th>Dragées amandes</th><th>Nb de dragées/kg</th><th data-hl="a2-1kg">1 kg</th><th>500 g</th><th>250 g</th></tr>
-<tr><td>1</td><td>AVOLA PRINCELINE (50 % d'amande) blanc, bleu, rose, vert, ivoire, assorti, grillée</td><td class="num">340</td><td class="num" data-hl="a2-1kg">58 €</td><td class="num">31 €</td><td class="num">16 €</td></tr></table>
-<p class="src">Source : site internet Maison Girard</p>`},
-A3:{t:"Ressource A3 – Tarifs HT 2026 : Fournisseur RÉAUTÉ", h:`
-<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-<div style="font-size:50px">🛍️</div>
-<div><b>RÉAUTÉ CHOCOLAT</b><br>Avola Versailles blanc <b>1 kg</b><br><span data-hl="a3-prix" style="font-size:24px;color:#B3305C;font-weight:800;padding:2px 6px">58,95 €</span></div></div>
-<p class="src">Source : reaute-chocolat.com</p>`},
-A4:{t:"Ressource A4 – Comparatif des différents fournisseurs", h:`
-<div class="cols3">
-<div class="supp"><h4>BRAQUIER</h4><div>50 rue du Fort de Vaux, 55100 Verdun</div><div>Devis gratuit et personnalisé</div><div>Livraisons du lundi au jeudi</div><div data-hl="a4-b-delai">Délais de livraison : <b>72 heures</b></div><div data-hl="a4-b-remise">Tarifs préférentiels : réduction de <b>10 %</b> à partir de <b>1 000 €</b> de commande</div><div data-hl="a4-b-paie">Paiement 30 jours fin de mois</div><div data-hl="a4-b-note">Note clients : 4,1 / 5</div></div>
-<div class="supp"><h4>MAISON GIRARD</h4><div>5 bis rue de la Tacherie, 75004 Paris</div><div>Devis gratuit et personnalisé</div><div>Livraisons tous les jours</div><div data-hl="a4-g-delai">Délais de livraison : <b>10 jours</b></div><div data-hl="a4-g-remise">Tarifs préférentiels : réduction de <b>5 %</b> à partir de <b>300 €</b> de commande</div><div data-hl="a4-g-paie">Paiement 90 jours fin de mois</div><div data-hl="a4-g-note">Note clients : 4,5 / 5</div></div>
-<div class="supp"><h4>RÉAUTÉ</h4><div>1 rue de la Roberderie, 53200 Château-Gontier-sur-Mayenne</div><div>Devis gratuit et personnalisé</div><div>Livraisons lundi, mercredi et vendredi</div><div data-hl="a4-r-delai">Délais de livraison : <b>48 heures</b></div><div data-hl="a4-r-remise">Tarifs préférentiels : réduction de <b>10 %</b> à partir de <b>1 500 €</b> de commande</div><div data-hl="a4-r-paie">Paiement au comptant</div><div data-hl="a4-r-note">Note clients : 3,9 / 5</div></div>
-</div><p class="src">Source : les auteurs</p>`},
-A5:{t:"Ressource A5 – Prix d'achat des contenants (boîtes)", h:`
-<table><tr><th>Désignation</th><th>Prix à l'unité HT</th></tr>
-<tr data-hl="a5-lego"><td>🟩 <b>Cube LEGO</b> – capacité : <b>100 grammes</b></td><td class="num"><b>0,90 € HT</b></td></tr>
-<tr data-hl="a5-arc"><td>🌈 <b>Arc en ciel</b> – capacité : <b>50 grammes</b></td><td class="num"><b>0,75 € HT</b></td></tr></table>
-<p class="src">Source : les auteurs</p>`},
-A6:{t:"Ressource A6 – Prix au kilo HT des dragées sélectionnées", h:`
-<table><tr data-hl="a6-am"><td>Dragées amandes</td><td class="num"><b>56,52 €</b> le kilo</td></tr>
-<tr data-hl="a6-ch"><td>Dragées chocolat</td><td class="num"><b>40,68 €</b> le kilo</td></tr></table>
-<p data-hl="a6-tva" style="display:inline-block;padding:2px 6px"><i>1 kg = 1 000 g – Taux de TVA : 20 %</i></p>
-<p class="src">Source : les auteurs</p>`},
-A7:{t:"Ressource A7 – Publications Facebook de la boutique Dragibonbons", h:`
-<div class="cols2">
-<div class="post" data-hl="a7-restos"><div class="who">Dragibonbons · 16 août</div><p><b>Anti-gaspillage : donnons une seconde vie aux invendus !</b> Aujourd'hui, des dragées qui n'ont pas trouvé preneur en rayon deviennent une <b>occasion de partage</b>. Un produit donné = un sourire partagé 💙</p><p>[Image : logo des <b>Restos du Cœur</b>]</p><div class="stats">👍❤️ 42 · 5 commentaires · 6 partages</div></div>
-<div class="post" data-hl="a7-mariage"><div class="who">Dragibonbons · 15 mai</div><p>Préparation du mariage de Léo et Sonia.</p><p>[Vidéo : petits sachets en dentelle remplis de dragées]</p><div class="stats">👍❤️ 16 · 2 commentaires · 4 partages</div></div>
-<div class="post" data-hl="a7-juin"><div class="who">Dragibonbons · 24 avril</div><p>On prépare les commandes de juin. N'hésitez pas à venir !</p><p>[Photo : cubes transparents remplis de dragées vertes et de dragées chocolat]</p><div class="stats">👍❤️ 13 · 1 partage</div></div>
-<div class="post" data-hl="a7-ecole"><div class="who">Dragibonbons · 4 juillet 2023</div><p>Aujourd'hui, nous mettons à l'honneur les <b>dragées</b>, symbole de partage et de convivialité dans l'<b>école du Moulin</b>. Une petite dragée à déguster : un grand pas pour la planète 🌱</p><p>[Photos : présentation et dégustation de dragées dans une classe]</p><div class="stats">👍❤️ 96 · 23 commentaires · 17 partages</div></div>
-</div><p class="src">Source : Facebook de Dragibonbons</p>`}
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,u)=>{const d=u==='€'&&n%1?2:0;return n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:3})+(u?' '+u:'')};
+const num=v=>{v=String(v).replace(/[€%\s]/g,'').replace(',','.');if(v===''||isNaN(+v))return null;return +v};
+
+const D={
+ttc:[
+{t:"Pull femme en maille : prix HT 35,00 €, TVA 20 %. Quel est le prix TTC ?",a:42,u:"€",h:"On part du HT pour aller au TTC : on multiplie par 1,20.",k:"35 × 1,20 = …",e:"35 × 1,20 = 42,00 €"},
+{t:"Robe de fête enfant affichée 29,40 € TTC. Quel est son prix HT ?",a:24.5,u:"€",h:"On part du TTC pour revenir au HT : on divise par 1,20.",k:"29,40 ÷ 1,20 = …",e:"29,40 ÷ 1,20 = 24,50 €"},
+{t:"Coffret de chocolats : 12,00 € HT, TVA 5,5 %. Quel est le prix TTC ?",a:12.66,u:"€",h:"C'est de l'alimentaire : la TVA est à 5,5 %, donc on multiplie par 1,055.",k:"12 × 1,055 = …",e:"12 × 1,055 = 12,66 €"},
+{t:"Coloration cheveux affichée 9,90 € TTC. Quel est le montant de la TVA ?",a:1.65,u:"€",h:"Deux étapes : calcule d'abord le prix HT, puis fais TTC − HT.",k:"9,90 ÷ 1,20 = … (c'est le HT) puis 9,90 − … = …",e:"TVA = 9,90 − 8,25 = 1,65 € (le HT, 8,25 €, n'est qu'une étape : 9,90 ÷ 1,20)"},
+{t:"Une cliente achète 4 bougies parfumées à 7,50 € HT l'unité. Combien paie-t-elle en TTC ?",a:36,u:"€",h:"Calcule d'abord le total HT des 4 bougies, puis passe au TTC.",k:"4 × 7,50 = … puis … × 1,20 = …",e:"4 × 7,50 = 30 € HT ; 30 × 1,20 = 36,00 €"},
+{t:"Panettone vendu 8,44 € TTC (TVA 5,5 %). Quel est son prix HT ?",a:8,u:"€",h:"Du TTC vers le HT, on divise. Alimentaire : par 1,055.",k:"8,44 ÷ 1,055 = …",e:"8,44 ÷ 1,055 = 8,00 €"},
+{t:"Boucles d'oreilles : sur le ticket, on lit seulement « dont TVA 20 % : 3,20 € ». Attention, on ne demande pas la TVA : retrouve le prix HT de l'article.",a:16,u:"€",h:"La TVA, c'est 20 % du HT. Donc HT × 0,20 = 3,20. Pour retrouver le HT, on divise.",k:"3,20 ÷ 0,20 = …",e:"HT = 3,20 ÷ 0,20 = 16,00 € (et le TTC = 16 + 3,20 = 19,20 €)"}
+],
+rem:[
+{t:"Vrai ou faux : une remise de 20 % suivie d'une remise de 10 % équivaut à une remise de 30 %.",opts:[["V","Vrai"],["F","Faux"]],ch:"F",a:null,h:"Teste avec un article à 100 € : applique −20 %, puis −10 % sur le nouveau prix.",k:"100 × 0,80 = 80 ; puis 80 × 0,90 = … Est-ce que ça fait 70 € ?",e:"Faux : 100 € → 80 € → 72 €, soit −28 % seulement. La 2e remise porte sur le prix déjà réduit."},
+{t:"Manteau femme à 80 € : remise de 20 %. Quel est le nouveau prix ?",a:64,u:"€",h:"−20 % : on paie 80 % du prix, donc on multiplie par 0,80.",k:"80 × 0,80 = …",e:"80 × 0,80 = 64,00 €"},
+{t:"Le même manteau bénéficie ensuite de 10 % supplémentaires. Prix final ?",a:57.6,u:"€",h:"La 2e remise s'applique sur le nouveau prix (64 €), pas sur 80 €. −10 % → × 0,90.",k:"64 × 0,90 = …",e:"64 × 0,90 = 57,60 €"},
+{t:"Quel est le taux de réduction global sur ce manteau ?",a:28,u:"%",h:"Calcule combien d'euros le client a économisé, puis compare à 80 €.",k:"80 − 57,60 = … puis … ÷ 80 × 100 = …",e:"(80 − 57,60) ÷ 80 = 0,28 soit 28 %"},
+{t:"Quel est le coefficient multiplicateur global d'une remise de 30 % suivie d'une remise de 15 % ?",a:0.595,u:"",h:"−30 % → × 0,70 et −15 % → × 0,85. On multiplie les deux coefficients.",k:"0,70 × 0,85 = …",e:"0,70 × 0,85 = 0,595 (soit −40,5 %)"},
+{t:"Parure de bijoux à 40 € avec ces deux remises (−30 % puis −15 %). Prix final ?",a:23.8,u:"€",h:"Multiplie le prix par le coefficient global 0,595 (question précédente).",k:"40 × 0,595 = …",e:"40 × 0,595 = 23,80 €"},
+{t:"Un sac à main est soldé 42 € après une remise de 30 %. Quel était son prix avant les soldes ?",a:60,u:"€",h:"Prix de départ × 0,70 = 42. Pour revenir en arrière, on divise par 0,70.",k:"42 ÷ 0,70 = …",e:"42 ÷ 0,70 = 60,00 € (et pas 42 × 1,30 = 54,60 €)"}
+],
+off:[
+{t:"Lucas achète 2 jeux de société à 24 € l'unité.",opts:[["A","Offre A : le 2e à −50 %"],["B","Offre B : −20 % sur chaque jeu"]],ch:"A",a:36,u:"€",h:"Offre A : le 1er jeu plein prix, le 2e à moitié prix. Offre B : on enlève 20 % sur les 2 jeux.",k:"A : 24 + 12 = … | B : 48 × 0,80 = …",e:"A : 24 + 12 = 36,00 € ; B : 48 × 0,80 = 38,40 € → offre A"},
+{t:"Inès achète 3 bougies à 8 € l'unité.",opts:[["A","Offre A : −30 % sur le lot"],["B","Offre B : 3 pour le prix de 2"]],ch:"B",a:16,u:"€",h:"Offre A : prix des 3 bougies × 0,70. Offre B : on ne paie que 2 bougies.",k:"A : 24 × 0,70 = … | B : 2 × 8 = …",e:"A : 24 × 0,70 = 16,80 € ; B : 2 × 8 = 16,00 € → offre B"},
+{t:"Mme Petit achète une robe à 60 €.",opts:[["A","Offre A : −15 € dès 50 € d'achat"],["B","Offre B : −20 %"]],ch:"A",a:45,u:"€",h:"Offre A : on enlève directement 15 €. Offre B : on multiplie par 0,80.",k:"A : 60 − 15 = … | B : 60 × 0,80 = …",e:"A : 45,00 € ; B : 48,00 € → offre A"},
+{t:"M. Diallo achète un pull à 90 €.",opts:[["A","Offre A : −20 € dès 80 € d'achat"],["B","Offre B : −25 %"]],ch:"B",a:67.5,u:"€",h:"Offre A : on enlève 20 €. Offre B : −25 % → × 0,75.",k:"A : 90 − 20 = … | B : 90 × 0,75 = …",e:"A : 70,00 € ; B : 67,50 € → offre B"},
+{t:"Une cliente veut 2 kits de coloration à 12 € l'unité.",opts:[["A","Offre A : le 2e à −30 %"],["B","Offre B : le lot de 2 à 19,90 €"]],ch:"B",a:19.9,u:"€",h:"Offre A : 1er kit plein prix + 2e kit × 0,70. Offre B : le prix est déjà donné.",k:"A : 12 + 12 × 0,70 = … | B : 19,90",e:"A : 12 + 8,40 = 20,40 € ; B : 19,90 € → offre B"}
+],
+fac:[
+{t:"Montant brut HT de la commande",a:600,u:"€",l:"C",h:"Pour chaque ligne : quantité × prix unitaire. Puis additionne les 3 lignes.",k:"12 × 15 = … ; 8 × 22,50 = … ; 6 × 40 = … puis on additionne",e:"12 × 15 + 8 × 22,50 + 6 × 40 = 180 + 180 + 240 = 600,00 €"},
+{t:"Le montant brut est de 600 €. Calcule le montant après la remise de 10 %.",a:540,u:"€",l:"A",h:"−10 % → × 0,90 sur le montant brut.",k:"600 × 0,90 = …",e:"600 × 0,90 = 540,00 € (remise : 60 €)"},
+{t:"Après la 1re remise, il reste 540 €. Calcule le net commercial après la remise de 5 %.",a:513,u:"€",l:"D",h:"−5 % → × 0,95, sur le montant que tu viens de trouver.",k:"540 × 0,95 = …",e:"540 × 0,95 = 513,00 € (remise : 27 €)"},
+{t:"Le net commercial est de 513 €. Calcule le net financier après l'escompte de 2 %.",a:502.74,u:"€",l:"E",h:"−2 % → × 0,98, sur le net commercial.",k:"513 × 0,98 = …",e:"513 × 0,98 = 502,74 € (escompte : 10,26 €)"},
+{t:"Le net financier est de 502,74 €. Calcule le montant de la TVA à 20 % (seulement la TVA, pas le total).",a:100.55,u:"€",l:"A",h:"La TVA se calcule sur le net financier : on multiplie par 0,20. Arrondis au centime.",k:"502,74 × 0,20 = …",e:"502,74 × 0,20 = 100,548 ≈ 100,55 €"},
+{t:"Net financier : 502,74 € ; TVA : 100,55 €. Calcule le net à payer TTC.",a:603.29,u:"€",l:"U",h:"On ajoute la TVA au net financier.",k:"502,74 + 100,55 = …",e:"502,74 + 100,55 = 603,29 €"}
+]};
+const VOC=[["Remise","Réduction accordée pour une commande importante ou un client fidèle"],["Rabais","Réduction accordée pour un défaut ou un retard de livraison"],["Ristourne","Réduction calculée sur le chiffre d'affaires réalisé sur une période"],["Escompte","Réduction accordée pour un paiement comptant ou anticipé"]];
+const FLASH=[["10 % de 45 €",4.5,"€","10 % : on divise par 10 → 45 ÷ 10"],["50 % de 18 €",9,"€","50 %, c'est la moitié"],["25 % de 80 €",20,"€","25 %, c'est le quart : on divise par 4"],["20 % de 35 €",7,"€","20 % = 2 fois 10 %. 10 % de 35 = 3,5"],["10 % de 7,90 €",0.79,"€","On divise par 10 : la virgule se décale d'un rang vers la gauche"],["5 % de 60 €",3,"€","5 %, c'est la moitié de 10 %. 10 % de 60 = 6"],["Jean à 40 € avec −25 % : nouveau prix ?",30,"€","25 % de 40 = 10, puis 40 − 10"],["T-shirt à 15 € avec −10 % : nouveau prix ?",13.5,"€","10 % de 15 = 1,50, puis 15 − 1,50"],["Jouet à 30 € avec −50 % : nouveau prix ?",15,"€","−50 % : le prix est divisé par 2"],["Prix TTC de 10 € HT (TVA 20 %)",12,"€","20 % de 10 = 2, puis 10 + 2"],["Prix TTC de 50 € HT (TVA 20 %)",60,"€","20 % de 50 = 10, puis 50 + 10"],["Prix HT de 24 € TTC (TVA 20 %)",20,"€","HT × 1,20 = 24 : quel nombre multiplié par 1,2 donne 24 ?"],["75 % de 40 €",30,"€","75 % = 3 quarts : 40 ÷ 4 = 10, puis × 3"],["Coefficient d'une baisse de 15 %",0.85,"","On garde 100 % − 15 % = 85 %, soit 1 − 0,15"],["Coefficient d'une hausse de 20 %",1.2,"","On a 100 % + 20 % = 120 %, soit 1 + 0,20"],["20 % de 15 €",3,"€","10 % de 15 = 1,50, puis on double"],["1 % de 250 €",2.5,"€","1 % : on divise par 100"],["Écharpe de 20 € à 15 € : réduction en % ?",25,"%","Elle a baissé de 5 €. 5 sur 20, c'est le quart"],["30 % de 60 €",18,"€","10 % de 60 = 6, puis × 3"],["Bonnet à 12 € avec −20 % : nouveau prix ?",9.6,"€","20 % de 12 = 2,40, puis 12 − 2,40"]];
+const AUTO=["calculer un prix TTC à partir d'un prix HT","retrouver un prix HT et un montant de TVA","appliquer une réduction en pourcentage","enchaîner des remises successives avec les coefficients","comparer deux offres pour conseiller un client","établir une facture jusqu'au net à payer"];
+const SECS=[["Échauffement","flash",10],["HT / TTC","ttc",14],["Remises successives","rem",14],["Meilleure offre","off",10],["Mission facture","fac",16]];
+
+/* ---------- état et sauvegarde automatique ---------- */
+const blank=()=>({ans:{},draft:{},flash:0,voc:null,auto:[],name:"",t:0});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem('lbshop-calc'));if(s)st=Object.assign(blank(),s)}catch(e){}
+let cloud=null,writing=false,pending=false,pushT=0;
+const hhmm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const status=txt=>{$('#saved').textContent=txt};
+const save=()=>{st.t=Date.now();try{localStorage.setItem('lbshop-calc',JSON.stringify(st))}catch(e){}
+ status((cloud?'Enregistré en ligne ':'Enregistré ')+hhmm());clearTimeout(pushT);pushT=setTimeout(push,1200)};
+const body=()=>{const s={};SECS.forEach(x=>s[x[1]]=secPts(x[1]));return{name:st.name||'',scores:s,total:Object.values(s).reduce((a,b)=>a+b,0),updated:new Date().toISOString(),st:JSON.parse(JSON.stringify(st))}};
+const push=async()=>{if(!cloud)return;if(writing){pending=true;return}writing=true;
+ try{await cloud.set(body());status('Enregistré en ligne '+hhmm())}
+ catch(e){if(e&&e.code==='invalid_argument'){cloud=null;status('Enregistré sur cet ordinateur '+hhmm())}}
+ finally{writing=false;if(pending){pending=false;push()}}};
+
+/* ---------- produit en croix : [col1, col2, ligne réf. col1, col2, ligne question col1, col2, calcul] ---------- */
+const X={
+ttc0:['Prix HT','Prix TTC','100','120','35','?','35 × 120 ÷ 100'],
+ttc1:['Prix HT','Prix TTC','100','120','?','29,40','29,40 × 100 ÷ 120'],
+ttc2:['Prix HT','Prix TTC','100','105,5','12','?','12 × 105,5 ÷ 100'],
+ttc3:['Prix TTC','TVA','120','20','9,90','?','9,90 × 20 ÷ 120'],
+ttc4:['Prix HT','Prix TTC','100','120','30 (= 4 × 7,50)','?','30 × 120 ÷ 100'],
+ttc5:['Prix HT','Prix TTC','100','105,5','?','8,44','8,44 × 100 ÷ 105,5'],
+ttc6:['Prix HT','TVA','100','20','?','3,20','3,20 × 100 ÷ 20'],
+rem1:['Prix avant','Prix après −20 %','100','80','80','?','80 × 80 ÷ 100'],
+rem2:['Prix avant','Prix après −10 %','100','90','64','?','64 × 90 ÷ 100'],
+rem3:['Prix de départ','Économie','80','22,40 (= 80 − 57,60)','100','?','22,40 × 100 ÷ 80'],
+rem5:['Prix avant','Prix après les 2 remises','100','59,5','40','?','40 × 59,5 ÷ 100'],
+rem6:['Prix avant','Prix après −30 %','100','70','?','42','42 × 100 ÷ 70'],
+off0:['Prix avant','Prix avec l’offre B (−20 %)','100','80','48','?','48 × 80 ÷ 100'],
+off1:['Prix avant','Prix avec l’offre A (−30 %)','100','70','24','?','24 × 70 ÷ 100'],
+off2:['Prix avant','Prix avec l’offre B (−20 %)','100','80','60','?','60 × 80 ÷ 100'],
+off3:['Prix avant','Prix avec l’offre B (−25 %)','100','75','90','?','90 × 75 ÷ 100'],
+off4:['Prix du 2e kit','Prix après −30 %','100','70','12','?','12 × 70 ÷ 100'],
+fac1:['Avant remise','Après −10 %','100','90','600','?','600 × 90 ÷ 100'],
+fac2:['Avant remise','Après −5 %','100','95','540','?','540 × 95 ÷ 100'],
+fac3:['Avant escompte','Après −2 %','100','98','513','?','513 × 98 ÷ 100'],
+fac4:['Net financier','TVA','100','20','502,74','?','502,74 × 20 ÷ 100']};
+const xHTML=id=>{const x=X[id];if(!x)return'';return`<div class="help" id="h3-${id}"><b>Produit en croix :</b> on range les nombres dans un tableau de proportionnalité.
+<table class="pc"><tr><th>${x[0]}</th><th>${x[1]}</th></tr><tr><td>${x[2]}</td><td>${x[3]}</td></tr><tr><td>${x[4]}</td><td>${x[5]}</td></tr></table>
+On multiplie les deux nombres en diagonale, puis on divise par le troisième : <b>? = ${x[6]}</b></div>`};
+
+/* ---------- questions ---------- */
+const Q={};
+const rep=q=>'Réponse attendue : '+[q.ch?'offre '+q.ch:'',q.a!=null?fmt(q.a,q.u):''].filter(Boolean).join(', ');
+const qHTML=(q,id,i)=>`<article class="q" id="${id}"><div class="qn">${i+1}</div><div><p class="qt">${q.t}</p>
+${q.opts?`<div class="opts" role="radiogroup">${q.opts.map(o=>`<label><input type="radio" name="r-${id}" value="${o[0]}">${o[1]}</label>`).join('')}</div>`:''}
+<div class="row">${q.a!=null?`<span class="inp"><label class="sr" for="in-${id}">Réponse</label><input id="in-${id}" class="ansin" inputmode="decimal" autocomplete="off" placeholder="${q.opts?'Prix payé':'Ta réponse'}"><b>${q.u||''}</b></span>`:''}
+<button class="btn" data-check="${id}">Vérifier</button><button class="aid" data-aid="${id}" data-l="1">Aide 1 : la méthode</button><button class="aid" data-aid="${id}" data-l="2">Aide 2 : le calcul à faire</button>${X[id]?`<button class="aid" data-aid="${id}" data-l="3">Aide 3 : produit en croix</button>`:''}</div>
+<p class="help" id="h1-${id}"><b>Méthode :</b> ${q.h}</p><p class="help" id="h2-${id}"><b>Calcul à faire :</b> ${q.k}</p>${xHTML(id)}
+<p class="fb" id="fb-${id}" aria-live="polite"></p><p class="ans">${rep(q)} — ${q.e}</p></div></article>`;
+for(const k of ['ttc','rem','off','fac'])$('#q-'+k).innerHTML=D[k].map((q,i)=>{const id=k+i;Q[id]={...q,sec:k};return qHTML(q,id,i)}).join('');
+
+const fb=(id,msg,cls)=>{const p=$('#fb-'+id);p.textContent=msg;p.className='fb '+(cls||'')};
+const showAid=(id,l)=>{const h=$('#h'+l+'-'+id);if(h)h.classList.add('on');if(l===2)$('#h1-'+id).classList.add('on')};
+const paint=id=>{const s=st.ans[id],q=Q[id],el=$('#'+id),inp=$('#in-'+id);
+ const dv=st.draft[id],dr=st.draft['r-'+id];
+ if(inp)inp.value=s&&s.v!=null?s.v:(dv??'');
+ const r=s&&s.r||dr;if(r){const x=el.querySelector(`input[value="${r}"]`);if(x)x.checked=true}
+ if(!s)return;
+ el.classList.toggle('ok',!!s.ok);el.classList.toggle('ko',!!s.done&&!s.ok);
+ if(s.ok)fb(id,'Bravo ! '+q.e,'good');else if(s.done)fb(id,'Correction : '+rep(q)+' — '+q.e,'bad');
+ if(s.ok||s.done)el.querySelectorAll('input,button[data-check]').forEach(x=>x.disabled=true);
+};
+const check=id=>{
+ const q=Q[id],el=$('#'+id),s=st.ans[id]||(st.ans[id]={tries:0,pts:0});
+ if(s.ok||s.done)return;
+ const r=el.querySelector('input[type=radio]:checked'),inp=$('#in-'+id);
+ if(q.opts&&!r)return fb(id,'Choisis d’abord une réponse.','bad');
+ let v=null;if(q.a!=null){v=num(inp.value);if(v===null)return fb(id,'Écris un nombre, par exemple 12,50.','bad')}
+ s.tries++;s.v=inp?inp.value:null;s.r=r?r.value:null;
+ const good=(!q.ch||s.r===q.ch)&&(q.a==null||Math.abs(v-q.a)<=0.011);
+ if(good){s.ok=true;s.pts=s.tries===1?2:s.tries===2?1:0}
+ else if(s.tries>=3){s.done=true}
+ else{const part=q.ch&&q.a!=null&&s.r!==q.ch?'Ce n’est pas la meilleure offre. ':q.ch&&q.a!=null?'Bonne offre, mais le prix n’est pas juste. ':'Pas encore. ';
+  if(s.tries===1){fb(id,part+'Relis la question et réessaie. Tu peux cliquer sur « Aide 1 ».','bad');showAid(id,1)}
+  else{fb(id,part+'Regarde le calcul à faire ci-dessus, c’est ta dernière chance.','bad');showAid(id,2)}
+  el.classList.add('ko')}
+ save();paint(id);if(q.sec==='fac')escape();score();
+};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-check]');if(c)return check(c.dataset.check);
+ const h=e.target.closest('[data-aid]');if(h)showAid(h.dataset.aid,+h.dataset.l);
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.classList.contains('ansin')){st.draft[t.id.slice(3)]=t.value;save()}
+ else if(t.type==='radio'&&t.name.startsWith('r-')){st.draft[t.name]=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('ansin'))check(e.target.id.slice(3))});
+
+const escape=()=>{let open=true;
+ $('#code').innerHTML=D.fac.map((q,i)=>{const s=st.ans['fac'+i]||{};return`<span class="${s.ok||s.done?'on':''}">${s.ok||s.done?q.l:'?'}</span>`}).join('');
+ D.fac.forEach((q,i)=>{const id='fac'+i,s=st.ans[id]||{},el=$('#'+id);
+  if(!(s.ok||s.done))open=false});
+ $('#codeDone').classList.toggle('on',open);
 };
 
-const GLOSSARY = `
-<h3>📖 Lexique et méthodes</h3>
-<dl class="glo">
-<dt>Dragée</dt><dd>Une amande ou un morceau de chocolat recouvert d'une fine couche de sucre. On en offre beaucoup aux mariages.</dd>
-<dt>Fournisseur</dt><dd>L'entreprise qui vend la marchandise au magasin.</dd>
-<dt>HT (hors taxes)</dt><dd>Le prix <b>sans</b> la TVA. Les commerçants achètent HT.</dd>
-<dt>TVA</dt><dd>Un impôt que le client paie et que le magasin reverse à l'État. Ici, elle vaut <b>20 %</b>.</dd>
-<dt>TTC (toutes taxes comprises)</dt><dd>Le prix <b>avec</b> la TVA. C'est le prix que le client paie et qui est affiché en magasin.<br>👉 <b>PV HT = PV TTC ÷ 1,2</b> &nbsp; (et PV TTC = PV HT × 1,2)</dd>
-<dt>PA HT (prix d'achat hors taxes)</dt><dd>Ce que le magasin paie pour avoir le produit.</dd>
-<dt>Coefficient multiplicateur</dt><dd>Le nombre par lequel on multiplie le prix d'achat HT pour trouver le prix de vente TTC.<br>👉 <b>PV TTC = PA HT × coefficient</b></dd>
-<dt>Marge</dt><dd>Ce que le magasin gagne sur un produit.<br>👉 <b>Marge = PV HT − PA HT</b> (toujours avec des prix HT !)</dd>
-<dt>Remise / réduction</dt><dd>Une baisse du prix, souvent en pourcentage (%).</dd>
-<dt>Délai de livraison</dt><dd>Le temps entre la commande et l'arrivée de la marchandise. 24 heures = 1 jour.</dd>
-<dt>➗ Calculer un pourcentage</dt><dd>10 % de 1 256 € = 1 256 × 10 ÷ 100 = 125,60 €</dd>
-<dt>⚖️ Grammes → kilogrammes</dt><dd>1 kg = 1 000 g. Pour passer de g en kg, on <b>divise par 1 000</b>. Exemple : 50 g = 50 ÷ 1 000 = 0,05 kg</dd>
-<dt>🎯 Arrondir à deux décimales</dt><dd>On garde 2 chiffres après la virgule. On regarde le 3<sup>e</sup> chiffre : s'il vaut 5, 6, 7, 8 ou 9, on augmente le 2<sup>e</sup> chiffre de 1. Sinon, on ne change rien.<br>2,826 → 2,83 &nbsp;|&nbsp; 2,034 → 2,03</dd>
-</dl>`;
+/* ---------- vocabulaire ---------- */
+const vocDefs=[2,0,3,1].map(i=>VOC[i]);
+$('#voc').innerHTML=VOC.map((v,i)=>`<b>${v[0]}</b><select id="voc${i}" aria-label="Définition de ${v[0]}"><option value="">Choisir…</option>${vocDefs.map(d=>`<option>${d[1]}</option>`).join('')}</select>`).join('');
+const vocCheck=()=>{let n=0;VOC.forEach((v,i)=>{const s=$('#voc'+i);const ok=s.value===v[1];n+=ok;s.style.borderColor=s.value?(ok?'var(--green)':'var(--red)'):''});
+ st.voc={n,vals:VOC.map((v,i)=>$('#voc'+i).value)};save();score();
+ const f=$('#vocFb');f.textContent=n+' / 4 bonnes associations'+(n===4?' : parfait !':'');f.className='fb '+(n===4?'good':'bad')};
+$('#vocBtn').onclick=vocCheck;$('#vocAid').onclick=()=>$('#vocHelp').classList.add('on');
 
-/* ================= HELPERS ================= */
-const f = n => { const d=(String(n).split('.')[1]||'').length; return (d>2?String(n):(Number.isInteger(n)?String(n):n.toFixed(2))).replace('.',','); };
-const say = (txt) => `<div class="bubble"><div class="avatar">SL</div><div class="say">${txt}</div></div>`;
-const meth = (t,h) => `<div class="method"><b class="t">💡 ${t}</b>${h}</div>`;
+/* ---------- score et bilan ---------- */
+const secPts=k=>k==='flash'?st.flash:Object.keys(st.ans).filter(i=>i.startsWith(k)).reduce((a,i)=>a+(st.ans[i].pts||0),0)+(k==='fac'&&st.voc?st.voc.n:0);
+const score=()=>{const t=SECS.reduce((a,s)=>a+secPts(s[1]),0);$('#score').textContent=t+' / 64 pts';
+ $('#bars').innerHTML=SECS.map(s=>{const p=secPts(s[1]);return`<div class="r"><span>${s[0]}</span><span class="t"><i style="width:${p/s[2]*100}%"></i></span><span class="v">${p} / ${s[2]}</span></div>`}).join('')+`<div class="r"><b>Total</b><span></span><span class="v">${t} / 64</span></div>`;
+ return t};
+$('#auto').innerHTML=AUTO.map((a,i)=>`<li><label><input type="checkbox" data-auto="${i}">${a}</label></li>`).join('');
+$('#auto').addEventListener('change',e=>{const i=+e.target.dataset.auto;st.auto=e.target.checked?[...new Set([...st.auto,i])]:st.auto.filter(x=>x!==i);save()});
+$('#name').addEventListener('input',e=>{st.name=e.target.value;save()});
+$('#copyBtn').onclick=async()=>{const t=score();
+ const txt=`Bilan — Calculs commerciaux au LB Shop\nÉlève : ${st.name||'—'}\n`+SECS.map(s=>`${s[0]} : ${secPts(s[1])} / ${s[2]}`).join('\n')+`\nTotal : ${t} / 64\nJe me sens capable de :\n`+(st.auto.length?st.auto.map(i=>'- '+AUTO[i]).join('\n'):'- (rien coché)');
+ try{await navigator.clipboard.writeText(txt);$('#copyFb').textContent='Bilan copié : colle-le dans ton ENT ou ton cahier numérique.';$('#copyFb').className='fb good'}
+ catch(e){$('#copyFb').textContent='Copie impossible ici : note ton score total ('+t+' / 64).';$('#copyFb').className='fb bad'}};
 
-/* ================= SCREENS ================= */
-const S = [];
-const add = o => S.push(o);
-const SECTIONS = ["Contexte","1.1 Prix fournisseurs","1.2 Choix fournisseur","2.1 Prix des boîtes","2.2 Dragées abîmées","2.3 Autres solutions","Ma copie"];
+const applyState=()=>{Object.keys(Q).forEach(paint);
+ if(st.voc){st.voc.vals.forEach((v,i)=>$('#voc'+i).value=v);VOC.forEach((v,i)=>{const s=$('#voc'+i);s.style.borderColor=s.value?(s.value===v[1]?'var(--green)':'var(--red)'):''})}
+ $$('#auto input').forEach(c=>c.checked=st.auto.includes(+c.dataset.auto));
+ $('#name').value=st.name||'';escape();score()};
 
-// ---------- CONTEXTE ----------
-add({sec:0,type:"welcome"});
-add({sec:0,type:"info",title:"Bienvenue chez Dragibonbons !",docs:["CTX"],html:
- say(`Bonjour <b>{name}</b> ! Je suis <b>Sabrina Leblond</b>, la responsable de la boutique.`)+
- `<p>Voici ce qu'il faut retenir du contexte :</p>
- <ul class="easy">
- <li>🏪 <b>Dragibonbons</b> est une boutique de <b>friandises</b> : bonbons, <b>dragées</b>, sucettes… en vrac ou en sachet.</li>
- <li>📍 Elle se trouve à <b>Montreuil-sur-Mer</b> (Pas-de-Calais), dans une <b>rue piétonne</b>. Elle a ouvert en <b>décembre 2013</b>.</li>
- <li>🍦 D'avril à fin septembre, on y vend aussi des <b>glaces</b>.</li>
- <li>📱 La boutique publie souvent sur <b>Facebook</b>.</li>
- <li>🔄 Sabrina pense à <b>changer de fournisseur de dragées</b>.</li>
- <li>🧑‍💼 <b>Toi</b>, tu es <b>conseiller(ère) de vente</b> dans la boutique depuis quelques mois.</li>
- </ul>
- <div class="tip">📄 Tu veux lire le texte complet du sujet ? Clique sur le bouton jaune « Contexte ».</div>`});
-add({sec:0,type:"choice",title:"Petite vérification 1/2",q:"Que vend la boutique Dragibonbons ?",docs:["CTX"],
- opts:[["Des friandises : bonbons, dragées, sucettes… (et des glaces l'été)",1,""],["Des vêtements pour enfants",0,"Relis le début du contexte : « spécialisée dans la vente de … »"],["Du matériel de cuisine",0,"Relis le début du contexte : « spécialisée dans la vente de … »"]],
- ok:"Exactement ! Dragibonbons est une confiserie."});
-add({sec:0,type:"choice",title:"Petite vérification 2/2",q:"Quel est <b>ton rôle</b> dans la boutique ?",docs:["CTX"],
- opts:[["Je suis le fournisseur de dragées",0,"Non, le fournisseur vend la marchandise à la boutique."],["Je suis conseiller(ère) de vente",1,""],["Je suis la responsable",0,"Non, la responsable c'est Sabrina Leblond."]],
- ok:"Oui ! Tu travailles avec Sabrina, qui va te confier des missions."});
+/* ---------- échauffement sans chrono ---------- */
+let F=null;
+const fShow=()=>{const q=F.list[F.i];$('#fQ').textContent=q[0];$('#fU').textContent=q[2];$('#fCount').textContent='Question '+(F.i+1)+' sur 10';
+ $('#fMsg').textContent='';$('#fForm').hidden=false;$('#fNext').hidden=true;$('#flash').classList.remove('ok','ko');F.tries=0;const i=$('#fIn');i.value='';i.disabled=false;$('#fOk').disabled=false;i.focus()};
+const fEnd=()=>{$('#fForm').hidden=true;$('#fNext').hidden=true;$('#fStart').hidden=false;$('#fStart').textContent='Recommencer avec d’autres questions';$('#flash').classList.remove('ok','ko');
+ $('#fQ').textContent=F.good+' bonnes réponses sur 10';st.flash=Math.max(st.flash,F.good);save();score();
+ $('#fMsg').textContent='Ton meilleur score : '+st.flash+' / 10';$('#fCount').textContent='Terminé !';F=null};
+$('#fStart').onclick=()=>{F={list:[...FLASH].sort(()=>Math.random()-.5).slice(0,10),i:0,good:0};$('#fStart').hidden=true;fShow()};
+const fOk=()=>{if(!F)return;const q=F.list[F.i],v=num($('#fIn').value);if(v===null){$('#fMsg').textContent='Écris un nombre.';return}
+ const ok=Math.abs(v-q[1])<=0.011;F.tries++;
+ if(ok||F.tries>=2){if(ok)F.good++;$('#flash').classList.add(ok?'ok':'ko');
+  $('#fMsg').textContent=ok?'Bien joué !':'La réponse était '+fmt(q[1],q[2])+'. Astuce : '+q[3]+'.';
+  $('#fIn').disabled=true;$('#fOk').disabled=true;$('#fNext').hidden=false;$('#fNext').textContent=F.i===9?'Voir mon résultat':'Question suivante';$('#fNext').focus()}
+ else $('#fMsg').textContent='Pas tout à fait, essaie encore. Astuce : '+q[3]+'.'};
+$('#fOk').onclick=fOk;$('#fIn').addEventListener('keydown',e=>{if(e.key==='Enter')fOk()});
+$('#fTip').onclick=()=>{if(F)$('#fMsg').textContent='Astuce : '+F.list[F.i][3]+'.'};
+$('#fNext').onclick=()=>{if(++F.i>=10)fEnd();else fShow()};
 
-// ---------- MISSION 1 – 1.1 ----------
-add({sec:1,type:"info",title:"Mission 1 : préparer la commande de dragées",docs:["M1"],html:
- say(`Nous sommes en <b>mars</b>. Au printemps, il y a beaucoup de <b>mariages</b>… et aux mariages, on offre des <b>dragées</b> ! 💍`)+
- `<ul class="easy">
- <li>📦 D'habitude, Sabrina commande <b>40 kg</b> de dragées : <b>20 kg au chocolat</b> + <b>20 kg aux amandes</b>.</li>
- <li>⭐ Cette fois, elle veut des dragées aux <b>amandes Avola</b> (des amandes de Sicile, de meilleure qualité).</li>
- <li>🚚 Règle importante : elle doit être <b>livrée en 7 jours maximum</b> après la commande.</li>
- <li>💶 Elle veut payer <b>le moins cher possible</b>.</li>
- </ul>`});
-add({sec:1,type:"calc",title:"Combien de kg d'amandes Avola ?",docs:["M1"],
- q:"Sabrina commande <b>40 kg</b> de dragées en tout. Combien de kg de dragées <b>aux amandes Avola</b> doit-elle commander ?",
- piste:"Relis la situation : comment les 40 kg sont-ils répartis entre chocolat et amandes ?",
- why:"40 kg = 20 kg de chocolat + 20 kg d'amandes : c'est <b>la moitié</b> chacun. La moitié, c'est diviser par 2.",
- formula:"40 ÷ 2 = {?} kg",ans:[20],
- ok:"Bravo ! Sabrina doit commander <b>20 kg</b> de dragées aux amandes Avola. On va chercher le prix de ces 20 kg chez chaque fournisseur."});
-add({sec:1,type:"info",title:"Question 1.1 – Ce qu'on te demande",html:
- `<div class="copy"><b class="t">📝 Consigne du sujet :</b><br>1.1 Calculer pour chaque fournisseur le prix d'achat HT (hors taxes) d'une commande pour les dragées aux amandes Avola. Détailler les calculs et arrondir à deux décimales.</div>`+
- say(`Il y a <b>3 fournisseurs</b> : <b>Braquier</b>, <b>Girard</b> et <b>Réauté</b>. Pour chacun, on va suivre les <b>3 mêmes étapes</b>.`)+
- meth("Le plan pour chaque fournisseur",`<ol style="margin:4px 0 0 0">
- <li>Trouver le <b>prix d'1 kg</b>, puis le <b>prix de 20 kg</b></li>
- <li>Regarder si le fournisseur fait une <b>réduction</b> (document A4)</li>
- <li>Calculer le <b>prix final</b></li></ol>`)+
- `<div class="tip">🆘 Si tu bloques sur un calcul, tu peux demander un <b>coup de pouce</b>… mais il te coûte 1 bonbon. Essaie d'abord de réfléchir tout seul !</div>`});
+/* ---------- panneaux flottants déplaçables ---------- */
+const toggle=(id,force)=>{const p=$('#'+id),on=force??p.hidden;p.hidden=!on;$('#'+id+'Btn').setAttribute('aria-expanded',on);if(on)keepIn(p)};
+$('#calcBtn').onclick=()=>toggle('calc');$('#memoBtn').onclick=()=>toggle('memo');
+$$('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
+const keepIn=p=>{if(!p.style.left)return;const r=p.getBoundingClientRect();
+ p.style.left=Math.min(Math.max(4,r.left),innerWidth-r.width-4)+'px';p.style.top=Math.min(Math.max(4,r.top),innerHeight-40)+'px'};
+$$('[data-drag]').forEach(h=>{const p=h.parentElement;let dx=0,dy=0,drag=false;
+ h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=p.getBoundingClientRect();
+  p.style.left=r.left+'px';p.style.top=r.top+'px';p.style.right='auto';p.style.bottom='auto';dx=e.clientX-r.left;dy=e.clientY-r.top;drag=true;h.setPointerCapture(e.pointerId)});
+ h.addEventListener('pointermove',e=>{if(!drag)return;p.style.left=(e.clientX-dx)+'px';p.style.top=(e.clientY-dy)+'px';keepIn(p)});
+ h.addEventListener('pointerup',()=>drag=false);h.addEventListener('pointercancel',()=>drag=false)});
+addEventListener('resize',()=>$$('.panel').forEach(keepIn));
 
-// Braquier – prix au kilo
-add({sec:1,type:"info",title:"Fournisseur 1 : BRAQUIER – quel format choisir ?",docs:["A1"],hl:["a1-200","a1-500","a1-1kg"],html:
- say(`Chez Braquier, les amandes Avola existent en <b>3 formats</b> : sachet de 200 g, sachet de 500 g, boîte de 1 kilo. 🤔 Pour 1 kg de dragées, quel format revient <b>le moins cher</b> ?`)+
- `<p>Pour le savoir, tu vas calculer <b>combien coûte 1 kg</b> avec chaque format. Ouvre le document A1 !</p>`});
-add({sec:1,type:"calc",title:"BRAQUIER – sachets de 200 g (1/2)",docs:["A1"],hl:["a1-200"],
- q:"Combien de <b>sachets de 200 g</b> faut-il pour avoir <b>1 kg</b> de dragées ?",
- piste:"Commence par écrire 1 kg en grammes. Ensuite, combien de fois 200 g « rentre » dans ce nombre ?",
- why:"1 kg = 1 000 g. Pour savoir combien de fois 200 g rentre dans 1 000 g, on <b>divise</b>.",
- formula:"1 000 ÷ 200 = {?} sachets",ans:[5],
- ok:"Oui ! Il faut <b>5 sachets</b> de 200 g pour faire 1 kg."});
-add({sec:1,type:"calc",title:"BRAQUIER – sachets de 200 g (2/2)",docs:["A1"],hl:["a1-200"],
- q:"Combien coûtent ces <b>5 sachets de 200 g</b> ?",
- piste:"Cherche dans A1 le prix d'<b>un</b> sachet de 200 g d'amandes Avola. Tu en achètes 5…",
- why:"Un sachet coûte 14,65 €. Pour 5 sachets, on <b>multiplie</b> le prix d'un sachet par 5.",
- formula:"5 × 14,65 = {?} €",ans:[73.25],
- ok:"Bravo ! Avec des sachets de 200 g, 1 kg coûte <b>73,25 €</b>."});
-add({sec:1,type:"calc",title:"BRAQUIER – sachets de 500 g (1/2)",docs:["A1"],hl:["a1-500"],
- q:"Et avec des <b>sachets de 500 g</b> : combien en faut-il pour avoir <b>1 kg</b> ?",
- piste:"Même raisonnement qu'avec les sachets de 200 g.",
- why:"1 kg = 1 000 g. On divise 1 000 par 500.",
- formula:"1 000 ÷ 500 = {?} sachets",ans:[2],
- ok:"Oui ! Il faut <b>2 sachets</b> de 500 g."});
-add({sec:1,type:"calc",title:"BRAQUIER – sachets de 500 g (2/2)",docs:["A1"],hl:["a1-500"],
- q:"Combien coûtent ces <b>2 sachets de 500 g</b> ?",
- piste:"Cherche le prix d'un sachet de 500 g dans A1, puis fais comme tout à l'heure.",
- why:"Un sachet de 500 g coûte 34,20 €. On multiplie par le nombre de sachets.",
- formula:"2 × 34,20 = {?} €",ans:[68.4],
- ok:"Bravo ! Avec des sachets de 500 g, 1 kg coûte <b>68,40 €</b>."});
-add({sec:1,type:"choice",title:"BRAQUIER – le format le moins cher",docs:["A1"],
- q:`Pour acheter 1 kg, tu as trouvé :<br>• 5 sachets de 200 g → <b>73,25 €</b><br>• 2 sachets de 500 g → <b>68,40 €</b><br>• la boîte de 1 kilo → regarde son prix dans A1.<br>Quel format est <b>le moins cher</b> ?`,
- opts:[["Les sachets de 200 g",0,"Compare bien les 3 prix : est-ce vraiment le plus petit ?"],["Les sachets de 500 g",0,"As-tu regardé le prix de la boîte de 1 kilo dans A1 ?"],["La boîte de 1 kilo",1,""]],
- ok:"Oui ! La <b>boîte de 1 kilo à 62,80 €</b> est la moins chère. Plus on achète en grand format, moins le kilo coûte cher. C'est ce prix qu'on utilise."});
-add({sec:1,type:"calc",title:"BRAQUIER – Étape 1 : prix de 20 kg",docs:["A1"],hl:["a1-1kg"],
- q:"Sabrina veut <b>20 kg</b>. Combien coûtent les 20 kg chez Braquier (avant réduction) ?",
- piste:"Tu connais le prix d'<b>1</b> kg (boîte de 1 kilo). Si tu achètes 20 kg, le prix est-il plus grand ou plus petit ? Quelle opération faut-il faire ?",
- why:"Si 1 kg coûte 62,80 €, alors 20 kg coûtent <b>20 fois</b> plus. On <b>multiplie</b> : quantité × prix d'1 kg.",
- formula:"20 × 62,80 = {?} €",ans:[1256],
- ok:"Bravo ! 20 kg chez Braquier = <b>1 256,00 €</b> avant réduction."});
-add({sec:1,type:"choice",title:"BRAQUIER – Étape 2 : a-t-on une réduction ?",docs:["A4"],
- q:"Ouvre le document A4 et lis les <b>tarifs préférentiels</b> de Braquier.<br>Notre commande coûte <b>1 256 €</b>. Sabrina a-t-elle droit à la réduction ?",
- opts:[["Oui",1,""],["Non",0,"Relis A4 : à partir de quel montant Braquier fait-il une réduction ? Compare avec 1 256 €."]],
- ok:"Oui ! Braquier fait <b>10 % de réduction à partir de 1 000 €</b>, et 1 256 € est plus que 1 000 €."});
-add({sec:1,type:"calc",title:"BRAQUIER – Étape 2 : calcul de la réduction",docs:["A4"],hl:["a4-b-remise"],
- q:"Calcule le <b>montant de la réduction</b> chez Braquier.",
- piste:"Quel est le pourcentage de réduction chez Braquier (A4) ? Sur quel montant s'applique-t-il ? Tu ne sais plus calculer un pourcentage ? Regarde le 📖 Lexique.",
- why:"La réduction est de <b>10 %</b> sur <b>1 256 €</b>. Pour calculer un pourcentage : <b>montant × pourcentage ÷ 100</b>.",
- formula:"1 256 × 10 ÷ 100 = {?} €",ans:[125.6],
- ok:"Bravo ! La réduction est de <b>125,60 €</b>."});
-add({sec:1,type:"calc",title:"BRAQUIER – Étape 3 : prix final",docs:["A4"],
- q:"Quel est le <b>prix final HT</b> chez Braquier ?",
- piste:"Une réduction, ça fait <b>monter</b> ou <b>descendre</b> le prix ? Quelle opération faut-il faire avec le prix de départ et la réduction ?",
- why:"Une réduction fait <b>baisser</b> le prix, donc on <b>soustrait</b> : prix de départ − réduction.",
- formula:"1 256,00 − 125,60 = {?} €",ans:[1130.4],
- ok:"Super ! Chez Braquier, les 20 kg coûtent <b>1 130,40 € HT</b>. ✅ Premier fournisseur terminé !"});
+/* ---------- calculatrice ---------- */
+const KEYS=[['C','cl'],['(','op'],[')','op'],['⌫','cl'],['7'],['8'],['9'],['÷','op'],['4'],['5'],['6'],['×','op'],['1'],['2'],['3'],['−','op'],['0'],[','],['=','eq'],['+','op']];
+$('#keys').innerHTML=KEYS.map(k=>`<button class="${k[1]||''}" data-k="${k[0]}" aria-label="${{'⌫':'Effacer un caractère','C':'Tout effacer'}[k[0]]||k[0]}">${k[0]}</button>`).join('');
+let cx='',last=null,justEq=false,lastInput=null;
+const cShow=()=>{$('#cExp').textContent=justEq?cx+' =':'';$('#cRes').textContent=justEq?(last===null?'Erreur':String(last).replace('.',',')):(cx||'0')};
+const parse=s=>{let i=0;const peek=()=>s[i],eat=c=>{if(s[i]===c){i++;return true}return false};
+ const fact=()=>{if(eat('-'))return -fact();if(eat('+'))return fact();if(eat('(')){const v=expr();if(!eat(')'))throw 0;return v}
+  const m=/^\d*\.?\d+|^\d+\./.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return +m[0]};
+ const term=()=>{let v=fact();for(;;){if(eat('*'))v*=fact();else if(eat('/')){const d=fact();if(d===0)throw 0;v/=d}else return v}};
+ const expr=()=>{let v=term();for(;;){if(eat('+'))v+=term();else if(eat('-'))v-=term();else return v}};
+ const v=expr();if(i!==s.length)throw 0;return v};
+const calcEval=()=>{try{const s=cx.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.').replace(/\s/g,'');const v=parse(s);last=Math.round(v*1e9)/1e9}catch(e){last=null}justEq=true;cShow()};
+const press=k=>{
+ if(k==='C'){cx='';justEq=false;last=null}
+ else if(k==='⌫'){if(justEq){justEq=false}else cx=cx.slice(0,-1)}
+ else if(k==='=')return calcEval();
+ else{const op='+−×÷'.includes(k);if(justEq){cx=op&&last!==null?String(last).replace('.',','):'';justEq=false}cx+=k}
+ cShow()};
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)press(b.dataset.k)});
+$('#calc').addEventListener('keydown',e=>{const m={'*':'×','/':'÷','-':'−','.':',','Enter':'=','Backspace':'⌫','Escape':'C'};const k=m[e.key]||e.key;
+ if(/^[0-9()+,×÷−=⌫C]$/.test(k)||k==='⌫'){e.preventDefault();press(k)}});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('ansin')||e.target.id==='fIn')lastInput=e.target});
+$('#cIns').onclick=()=>{const v=justEq&&last!==null?last:num(cx);if(v===null||!lastInput||lastInput.disabled){$('#cExp').textContent='Clique d’abord dans une case réponse.';return}
+ lastInput.value=String(Math.round(v*1000)/1000).replace('.',',');lastInput.dispatchEvent(new Event('input',{bubbles:true}));lastInput.focus()};
 
-// Girard
-add({sec:1,type:"calc",title:"Fournisseur 2 : GIRARD – le prix d'1 kg",docs:["A2"],
- q:"Ouvre le document A2. Quel est le <b>prix d'1 kg</b> de dragées Avola chez Girard ?",
- piste:"Dans le tableau, trouve la colonne qui correspond à <b>1 kg</b>. Attention : il y a d'autres nombres qui ne sont pas des prix !",
- why:"La colonne « 1 kg » indique <b>58 €</b>. Le nombre 340 est le nombre de dragées dans 1 kg, ce n'est pas un prix. Ici, c'est bien le format 1 kg le moins cher (2 × 31 = 62 € pour deux sachets de 500 g).",
- unit:"€",ans:[58],
- ok:"Oui ! Chez Girard, 1 kg coûte <b>58 €</b>."});
-add({sec:1,type:"calc",title:"GIRARD – Étape 1 : prix de 20 kg",docs:["A2"],hl:["a2-1kg"],
- q:"Combien coûtent <b>20 kg</b> chez Girard (avant réduction) ?",
- piste:"Fais exactement comme pour Braquier, avec le prix d'1 kg chez Girard.",
- why:"Quantité × prix d'1 kg.",
- formula:"20 × 58 = {?} €",ans:[1160],
- ok:"Bravo ! 20 kg chez Girard = <b>1 160,00 €</b> avant réduction."});
-add({sec:1,type:"choice",title:"GIRARD – Étape 2 : a-t-on une réduction ?",docs:["A4"],
- q:"Lis les tarifs préférentiels de <b>Girard</b> dans A4.<br>Notre commande coûte <b>1 160 €</b>. Sabrina a-t-elle droit à la réduction ?",
- opts:[["Oui",1,""],["Non",0,"Relis A4 : à partir de quel montant Girard fait-il une réduction ?"]],
- ok:"Oui ! Girard fait <b>5 % de réduction à partir de 300 €</b>, et 1 160 € est plus que 300 €."});
-add({sec:1,type:"calc",title:"GIRARD – Étape 2 : calcul de la réduction",docs:["A4"],hl:["a4-g-remise"],
- q:"Calcule le <b>montant de la réduction</b> chez Girard.",
- piste:"Attention, le pourcentage n'est pas le même que chez Braquier ! Utilise la même méthode qu'avant.",
- why:"La réduction est de <b>5 %</b> sur <b>1 160 €</b> : montant × pourcentage ÷ 100.",
- formula:"1 160 × 5 ÷ 100 = {?} €",ans:[58],
- ok:"Bravo ! La réduction est de <b>58,00 €</b>."});
-add({sec:1,type:"calc",title:"GIRARD – Étape 3 : prix final",
- q:"Quel est le <b>prix final HT</b> chez Girard ?",
- piste:"Même raisonnement que pour Braquier.",
- why:"Prix de départ − réduction.",
- formula:"1 160,00 − 58,00 = {?} €",ans:[1102],
- ok:"Super ! Chez Girard, les 20 kg coûtent <b>1 102,00 € HT</b>. ✅ Deuxième fournisseur terminé !"});
+/* ---------- prof, effacement, navigation ---------- */
+const hcode=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h};
+const PIN=2088290703;
+let unlocked=false;try{unlocked=sessionStorage.getItem('lbshop-prof')==='1'}catch(e){}
+const setLock=on=>{unlocked=on;try{on?sessionStorage.setItem('lbshop-prof','1'):sessionStorage.removeItem('lbshop-prof')}catch(e){}
+ $('#pro').hidden=!on;$('#lockForm').hidden=on;
+ if(!on){document.body.classList.remove('prof');$('#profBtn').setAttribute('aria-pressed','false');$('#profBtn').textContent='Activer le mode prof'}
+ else startSuivi()};
+$('#lockForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#pin').value.trim();$('#pin').value='';
+ if(hcode(v)===PIN){$('#pinFb').textContent='';setLock(true)}else $('#pinFb').textContent='Code incorrect.'});
+$('#lockBtn').onclick=()=>setLock(false);
+$('#profBtn').onclick=e=>{if(!unlocked)return;const on=document.body.classList.toggle('prof');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Désactiver le mode prof':'Activer le mode prof'};
+let armed=false;$('#resetBtn').onclick=e=>{if(!armed){armed=true;e.target.textContent='Cliquer encore pour confirmer';setTimeout(()=>{armed=false;e.target.textContent='Effacer mes réponses'},4000);return}
+ armed=false;e.target.textContent='Effacer mes réponses';const n=st.name;st=blank();st.name=n;
+ $$('.q').forEach(q=>{q.classList.remove('ok','ko');q.style.opacity=1;q.querySelectorAll('input,button').forEach(x=>{x.disabled=false;if(x.type==='radio')x.checked=false})});
+ $$('.fb,.help').forEach(x=>{x.textContent=x.classList.contains('help')?x.textContent:'';x.classList.remove('on')});$$('#voc select').forEach(s=>{s.value='';s.style.borderColor=''});
+ save();applyState()};
+const route=()=>{const v=(location.hash||'#accueil').slice(1);const cur=$$('section[data-v]').some(s=>s.dataset.v===v)?v:'accueil';
+ $$('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
+ $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',()=>{route();scrollTo({top:$('nav').offsetTop})});
+applyState();route();cShow();if(st.t)status('Enregistré '+new Date(st.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));
 
-// Réauté
-add({sec:1,type:"calc",title:"Fournisseur 3 : RÉAUTÉ – le prix d'1 kg",docs:["A3"],
- q:"Ouvre le document A3. Quel est le <b>prix d'1 kg</b> de dragées Avola chez Réauté ?",
- piste:"Le document est une capture du site internet : cherche le prix affiché sous le nom du produit.",
- why:"Le produit « Avola Versailles blanc 1 kg » coûte <b>58,95 €</b>.",
- unit:"€",ans:[58.95],
- ok:"Oui ! Chez Réauté, 1 kg coûte <b>58,95 €</b>."});
-add({sec:1,type:"calc",title:"RÉAUTÉ – Étape 1 : prix de 20 kg",docs:["A3"],hl:["a3-prix"],
- q:"Combien coûtent <b>20 kg</b> chez Réauté (avant réduction) ?",
- piste:"Tu sais faire maintenant ! 😉",
- why:"Quantité × prix d'1 kg.",
- formula:"20 × 58,95 = {?} €",ans:[1179],
- ok:"Bravo ! 20 kg chez Réauté = <b>1 179,00 €</b> avant réduction."});
-add({sec:1,type:"choice",title:"RÉAUTÉ – Étape 2 : a-t-on une réduction ?",docs:["A4"],
- q:"Lis les tarifs préférentiels de <b>Réauté</b> dans A4.<br>Notre commande coûte <b>1 179 €</b>. Sabrina a-t-elle droit à la réduction ?",
- opts:[["Oui",0,"Attention au piège ! Relis le montant minimum chez Réauté et compare avec 1 179 €."],["Non",1,""]],
- ok:"Exact ! Réauté fait une réduction seulement <b>à partir de 1 500 €</b>, et 1 179 € est moins que 1 500 € : <b>pas de réduction</b>. Bien vu 😉"});
-add({sec:1,type:"calc",title:"RÉAUTÉ – Étape 3 : prix final",
- q:"Quel est donc le <b>prix final HT</b> chez Réauté ?",
- piste:"S'il n'y a pas de réduction, est-ce que le prix change ?",
- why:"Pas de réduction = on ne retire rien. Le prix final est égal au prix des 20 kg.",
- unit:"€",ans:[1179],
- ok:"Super ! Chez Réauté, les 20 kg coûtent <b>1 179,00 € HT</b>. ✅ Les 3 fournisseurs sont calculés !"});
-add({sec:1,type:"recap",title:"Récap de la question 1.1",html:
- `<table><tr><th>Fournisseur</th><th>Prix de 20 kg</th><th>Réduction</th><th>Prix final HT</th></tr>
- <tr><td><b>Braquier</b></td><td>20 × 62,80 = 1 256,00 €</td><td>1 256 × 10 ÷ 100 = 125,60 €</td><td class="num"><b>1 130,40 €</b></td></tr>
- <tr><td><b>Girard</b></td><td>20 × 58 = 1 160,00 €</td><td>1 160 × 5 ÷ 100 = 58,00 €</td><td class="num"><b>1 102,00 €</b></td></tr>
- <tr><td><b>Réauté</b></td><td>20 × 58,95 = 1 179,00 €</td><td>Aucune (1 179 € &lt; 1 500 €)</td><td class="num"><b>1 179,00 €</b></td></tr></table>
- <div class="tip">✍️ Sur ta copie, tu écris exactement ces calculs, ligne par ligne. Ils sont aussi dans « Ma copie » à la fin.</div>`});
-
-// ---------- 1.2 ----------
-add({sec:2,type:"info",title:"Question 1.2 – Choisir le bon fournisseur",docs:["M1","A4"],html:
- `<div class="copy"><b class="t">📝 Consigne du sujet :</b><br>1.2 Sélectionner le fournisseur de dragées le plus adapté. Justifier votre choix.</div>`+
- say(`Attention ! Le moins cher n'est pas forcément le meilleur. Rappelle-toi ma règle : je dois être livrée <b>en 7 jours maximum</b>.`)+
- meth("Le plan",`<ol style="margin:4px 0 0 0"><li>Vérifier le <b>délai de livraison</b> de chaque fournisseur</li><li>Parmi ceux qui livrent à temps, prendre le <b>moins cher</b></li><li>Écrire une <b>justification</b></li></ol>`)});
-add({sec:2,type:"calc",title:"Convertir les heures en jours (1/2)",docs:["A4"],
- q:"Quel est le délai de livraison de <b>Braquier</b> (A4) ? Écris-le en <b>jours</b>.",
- piste:"Le délai est donné en heures. Combien d'heures y a-t-il dans une journée ?",
- why:"Braquier livre en 72 heures. 1 jour = 24 heures, donc pour passer des heures aux jours, on <b>divise par 24</b>.",
- formula:"72 ÷ 24 = {?} jours",ans:[3],
- ok:"Oui ! 72 heures = <b>3 jours</b>."});
-add({sec:2,type:"calc",title:"Convertir les heures en jours (2/2)",docs:["A4"],
- q:"Quel est le délai de livraison de <b>Réauté</b> ? Écris-le en <b>jours</b>.",
- piste:"Même méthode que pour Braquier.",
- why:"Réauté livre en 48 heures. On divise par 24.",
- formula:"48 ÷ 24 = {?} jours",ans:[2],
- ok:"Oui ! 48 heures = <b>2 jours</b>."});
-add({sec:2,type:"multi",title:"Qui livre à temps ?",docs:["A4"],
- q:"Coche <b>tous</b> les fournisseurs qui livrent en <b>7 jours ou moins</b>.",
- opts:[["Braquier",1],["Girard",0],["Réauté",1]],
- hints:["Pour chaque fournisseur, compare son délai (en jours) avec 7 jours. Le délai de Girard est écrit dans A4.","Il y a 2 bonnes réponses. Regarde bien le délai de Girard…"],
- ok:"Bravo ! Braquier (3 jours) et Réauté (2 jours) livrent à temps. <b>Girard est éliminé</b> : il livre en 10 jours. Pourtant c'était le moins cher… c'est le piège du sujet !"});
-add({sec:2,type:"choice",title:"Le moins cher parmi ceux qui restent",
- q:"Il reste <b>Braquier</b> et <b>Réauté</b>. Reprends tes résultats de la question 1.1 : lequel est le <b>moins cher</b> ?",
- opts:[["Braquier",1,""],["Réauté",0,"Compare les deux prix finaux que tu as calculés."]],
- ok:"Oui ! <b>Braquier (1 130,40 €)</b> est moins cher que Réauté (1 179,00 €). Sabrina économise 1 179 − 1 130,40 = <b>48,60 €</b>."});
-add({sec:2,type:"multi",title:"Construire la justification",docs:["A4"],minOk:2,
- q:"Coche les arguments <b>vrais</b> pour justifier le choix de <b>Braquier</b>. (Au moins 2, et aucun faux !)",
- opts:[["Braquier livre en 72 h (3 jours), donc en moins de 7 jours",1],["Braquier est le moins cher de tous les fournisseurs",0],["C'est le moins cher des fournisseurs qui livrent à temps (1 130,40 € HT)",1],["Braquier a la meilleure note clients",0],["Le paiement est à 30 jours fin de mois : Sabrina n'a pas à payer tout de suite (Réauté demande un paiement comptant)",1]],
- hints:["Vérifie chaque phrase avec tes résultats et le document A4. Qui est vraiment le moins cher de tous ? Qui a la meilleure note ?","Girard est moins cher (1 102 €) et mieux noté (4,5/5) que Braquier."],
- ok:"Excellent ! Tu as une justification solide."});
-add({sec:2,type:"recap",title:"Récap de la question 1.2",html:
- `<div class="copy"><b class="t">✍️ Réponse modèle à écrire sur ta copie :</b><br>
- Je choisis le fournisseur <b>Braquier</b>.<br>
- – Le fournisseur Girard est éliminé car il livre en 10 jours, or Sabrina doit être livrée en 7 jours maximum.<br>
- – Braquier livre en 72 heures (3 jours), ce qui respecte le délai de 7 jours.<br>
- – Parmi les fournisseurs qui livrent à temps, c'est le moins cher : 1 130,40 € HT contre 1 179,00 € HT chez Réauté.<br>
- – De plus, il accepte un paiement à 30 jours fin de mois, alors que Réauté demande un paiement comptant.</div>`});
-
-// ---------- 2.1 ----------
-add({sec:3,type:"info",title:"Activité 2 : fixer le prix des dragées",docs:["A5","A6"],html:
- say(`J'ai reçu ma commande de <b>40 kg</b> (20 kg d'amandes Avola + 20 kg de chocolat). Je vais mettre les dragées dans <b>2 modèles de boîtes</b>.`)+
- `<ul class="easy">
- <li>📦 Les 2 boîtes et leurs prix sont dans le document <b>A5</b>.</li>
- <li>💶 Le prix au kilo des dragées est dans le document <b>A6</b>.</li>
- <li>⚖️ Dans chaque boîte : <b>autant de chocolat que d'amandes</b>.</li>
- <li>✖️ Sabrina applique un <b>coefficient multiplicateur de 2</b>.</li></ul>
- <div class="copy"><b class="t">📝 Consigne du sujet :</b><br>2.1 Calculer pour chaque boîte de dragées : le prix d'achat HT ; le prix de vente TTC ; le prix de vente hors taxes ; la marge. Détailler les calculs et arrondir à deux décimales.</div>
- <p>Pour chaque boîte, tu vas calculer <b>4 prix</b> : ① PA HT ② PV TTC ③ PV HT ④ Marge.</p>
- <details class="cpdet"><summary>🆘 Je ne me souviens plus des formules</summary>`+
- meth("Les 4 formules",`<table style="background:#fff">
- <tr><td>① <b>PA HT</b> (prix d'achat)</td><td>= prix des dragées amandes + prix des dragées chocolat + prix de la boîte</td></tr>
- <tr><td>② <b>PV TTC</b> (prix payé par le client)</td><td>= PA HT × coefficient</td></tr>
- <tr><td>③ <b>PV HT</b> (prix de vente sans TVA)</td><td>= PV TTC ÷ 1,2 (car TVA 20 %)</td></tr>
- <tr><td>④ <b>Marge</b> (ce que gagne Sabrina)</td><td>= PV HT − PA HT</td></tr></table>`)+`</details>`});
-
-// Cube LEGO
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – grammes de chaque sorte",docs:["A5"],
- q:"Combien de grammes de dragées <b>aux amandes</b> y a-t-il dans une boîte <b>Cube LEGO</b> ?",
- piste:"Cherche la capacité du Cube LEGO dans A5. Sabrina met autant d'amandes que de chocolat…",
- why:"Le Cube LEGO contient 100 g. Autant d'amandes que de chocolat = la moitié chacun → on divise par 2.",
- formula:"100 ÷ 2 = {?} g",ans:[50],
- ok:"Oui ! <b>50 g d'amandes</b> + <b>50 g de chocolat</b> = 100 g."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – passer en kilogrammes",docs:["A6"],
- q:"Les prix de A6 sont donnés <b>au kilo</b>. Écris <b>50 g</b> en <b>kg</b>.",
- piste:"Combien de grammes y a-t-il dans 1 kg ? (c'est écrit dans A6). 50 g, c'est beaucoup plus petit qu'1 kg : ton résultat sera plus petit que 1.",
- why:"1 kg = 1 000 g. Pour passer des grammes aux kilos, on <b>divise par 1 000</b>.",
- formula:"50 ÷ 1 000 = {?} kg",ans:[0.05],
- ok:"Bravo ! 50 g = <b>0,05 kg</b>."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – prix des amandes",docs:["A6"],
- q:"Combien coûtent les <b>0,05 kg</b> de dragées aux amandes ?<br><i>Arrondis à 2 chiffres après la virgule.</i>",
- piste:"Cherche le prix d'<b>1 kg</b> de dragées amandes dans A6. Tu en as besoin de 0,05 kg : quelle opération ? Pour l'arrondi, regarde le 📖 Lexique.",
- why:"Prix d'1 kg × nombre de kg. 56,52 × 0,05 = 2,826 → le 3<sup>e</sup> chiffre est 6 (≥ 5), donc on arrondit à 2,83.",
- formula:"56,52 × 0,05 = {?} €",ans:[2.83,2.826],
- ok:"Bravo ! Les amandes de la boîte coûtent <b>2,83 €</b>."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – prix du chocolat",docs:["A6"],
- q:"Combien coûtent les <b>0,05 kg</b> de dragées au chocolat ?<br><i>Arrondis à 2 chiffres après la virgule.</i>",
- piste:"Même méthode que pour les amandes, avec le prix au kilo du chocolat.",
- why:"40,68 × 0,05 = 2,034 → le 3<sup>e</sup> chiffre est 4 (&lt; 5), donc on garde 2,03.",
- formula:"40,68 × 0,05 = {?} €",ans:[2.03,2.034],
- ok:"Bravo ! Le chocolat de la boîte coûte <b>2,03 €</b>."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – ① Prix d'achat HT",docs:["A5"],
- q:"Calcule le <b>prix d'achat HT</b> d'une boîte Cube LEGO remplie.",
- piste:"Qu'est-ce que Sabrina doit payer pour avoir une boîte prête à vendre ? Il y a <b>3 choses</b>. N'oublie pas la boîte elle-même (A5) !",
- why:"Sabrina paie les amandes, le chocolat <b>et</b> la boîte vide (0,90 €). On additionne les 3.",
- formula:"2,83 + 2,03 + 0,90 = {?} €",ans:[5.76],
- ok:"Super ! <b>PA HT du Cube LEGO = 5,76 €</b>."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – ② Prix de vente TTC",
- q:"Sabrina applique un <b>coefficient multiplicateur de 2</b>. Quel est le prix de vente <b>TTC</b> du Cube LEGO ?",
- piste:"« Coefficient <b>multiplicateur</b> » : le nom te donne l'opération ! Sur quel prix l'appliques-tu ?",
- why:"PV TTC = PA HT × coefficient.",
- formula:"5,76 × 2 = {?} €",ans:[11.52],
- ok:"Bravo ! <b>PV TTC du Cube LEGO = 11,52 €</b>. C'est le prix affiché en boutique."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – ③ Prix de vente HT",docs:["A6"],
- q:"Calcule le prix de vente <b>HT</b> du Cube LEGO.",
- piste:"Le prix TTC contient la TVA (20 %, voir A6). Il faut l'enlever. On a : PV HT × 1,2 = PV TTC. Comment fais-tu le chemin inverse ?",
- why:"Pour enlever une TVA de 20 %, on <b>divise le PV TTC par 1,2</b>.",
- formula:"11,52 ÷ 1,2 = {?} €",ans:[9.6],
- ok:"Bravo ! <b>PV HT du Cube LEGO = 9,60 €</b>."});
-add({sec:3,type:"calc",title:"🟩 Cube LEGO – ④ La marge",
- q:"Combien Sabrina <b>gagne</b>-t-elle sur une boîte Cube LEGO ?",
- piste:"La marge, c'est la différence entre ce qu'elle vend et ce qu'elle a payé. Attention : on compare toujours des prix <b>HT</b> !",
- why:"Marge = PV HT − PA HT (la TVA n'est pas pour Sabrina, elle va à l'État).",
- formula:"9,60 − 5,76 = {?} €",ans:[3.84],
- ok:"Excellent ! <b>Marge du Cube LEGO = 3,84 €</b> par boîte. 🟩 Première boîte terminée !"});
-
-// Arc en ciel
-add({sec:3,type:"info",title:"🌈 À toi de jouer avec la boîte Arc en ciel !",docs:["A5","A6"],html:
- say(`Tu as réussi le Cube LEGO. Pour la boîte <b>Arc en ciel</b>, c'est <b>exactement la même méthode</b>… mais avec d'autres nombres. Essaie de faire un maximum sans coup de pouce ! 💪`)});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – grammes de chaque sorte",docs:["A5"],
- q:"Combien de grammes de dragées <b>aux amandes</b> dans une boîte <b>Arc en ciel</b> ?",
- piste:"Regarde la capacité de l'Arc en ciel dans A5.",
- why:"L'Arc en ciel contient 50 g → la moitié en amandes.",
- formula:"50 ÷ 2 = {?} g",ans:[25],
- ok:"Oui ! <b>25 g d'amandes</b> + <b>25 g de chocolat</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – passer en kilogrammes",
- q:"Écris <b>25 g</b> en <b>kg</b>.",
- piste:"Comme pour le Cube LEGO.",
- why:"On divise par 1 000.",
- formula:"25 ÷ 1 000 = {?} kg",ans:[0.025],
- ok:"Bravo ! 25 g = <b>0,025 kg</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – prix des amandes",docs:["A6"],
- q:"Combien coûtent les <b>0,025 kg</b> de dragées aux amandes ? <i>Arrondis à 2 décimales.</i>",
- piste:"Même méthode que pour le Cube LEGO.",
- why:"56,52 × 0,025 = 1,413 → 3<sup>e</sup> chiffre = 3 (&lt; 5) → 1,41.",
- formula:"56,52 × 0,025 = {?} €",ans:[1.41,1.413],
- ok:"Bravo ! Amandes = <b>1,41 €</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – prix du chocolat",docs:["A6"],
- q:"Combien coûtent les <b>0,025 kg</b> de dragées au chocolat ? <i>Arrondis à 2 décimales.</i>",
- piste:"Même méthode, avec le prix au kilo du chocolat.",
- why:"40,68 × 0,025 = 1,017 → 3<sup>e</sup> chiffre = 7 (≥ 5) → 1,02.",
- formula:"40,68 × 0,025 = {?} €",ans:[1.02,1.017],
- ok:"Bravo ! Chocolat = <b>1,02 €</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – ① Prix d'achat HT",docs:["A5"],
- q:"Calcule le <b>prix d'achat HT</b> d'une boîte Arc en ciel remplie.",
- piste:"3 choses à additionner… et le prix de cette boîte-là est dans A5.",
- why:"Amandes + chocolat + boîte vide (0,75 €).",
- formula:"1,41 + 1,02 + 0,75 = {?} €",ans:[3.18],
- ok:"Super ! <b>PA HT de l'Arc en ciel = 3,18 €</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – ② Prix de vente TTC",
- q:"Calcule le prix de vente <b>TTC</b> de l'Arc en ciel.",
- piste:"N'oublie pas le coefficient de Sabrina.",
- why:"PV TTC = PA HT × 2.",
- formula:"3,18 × 2 = {?} €",ans:[6.36],
- ok:"Bravo ! <b>PV TTC de l'Arc en ciel = 6,36 €</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – ③ Prix de vente HT",
- q:"Calcule le prix de vente <b>HT</b> de l'Arc en ciel.",
- piste:"Comment enlève-t-on la TVA de 20 % ?",
- why:"PV HT = PV TTC ÷ 1,2.",
- formula:"6,36 ÷ 1,2 = {?} €",ans:[5.3],
- ok:"Bravo ! <b>PV HT de l'Arc en ciel = 5,30 €</b>."});
-add({sec:3,type:"calc",title:"🌈 Arc en ciel – ④ La marge",
- q:"Combien Sabrina gagne-t-elle sur une boîte Arc en ciel ?",
- piste:"Quels deux prix HT faut-il comparer ?",
- why:"Marge = PV HT − PA HT.",
- formula:"5,30 − 3,18 = {?} €",ans:[2.12],
- ok:"Excellent ! <b>Marge de l'Arc en ciel = 2,12 €</b>. 🌈 Deuxième boîte terminée !"});
-add({sec:3,type:"recap",title:"Récap de la question 2.1",html:
- `<table><tr><th></th><th>🟩 Cube LEGO (100 g)</th><th>🌈 Arc en ciel (50 g)</th></tr>
- <tr><td>Dragées amandes</td><td>56,52 × 0,05 = 2,83 €</td><td>56,52 × 0,025 = 1,41 €</td></tr>
- <tr><td>Dragées chocolat</td><td>40,68 × 0,05 = 2,03 €</td><td>40,68 × 0,025 = 1,02 €</td></tr>
- <tr><td><b>① PA HT</b></td><td>2,83 + 2,03 + 0,90 = <b>5,76 €</b></td><td>1,41 + 1,02 + 0,75 = <b>3,18 €</b></td></tr>
- <tr><td><b>② PV TTC</b></td><td>5,76 × 2 = <b>11,52 €</b></td><td>3,18 × 2 = <b>6,36 €</b></td></tr>
- <tr><td><b>③ PV HT</b></td><td>11,52 ÷ 1,2 = <b>9,60 €</b></td><td>6,36 ÷ 1,2 = <b>5,30 €</b></td></tr>
- <tr><td><b>④ Marge</b></td><td>9,60 − 5,76 = <b>3,84 €</b></td><td>5,30 − 3,18 = <b>2,12 €</b></td></tr></table>`});
-
-// ---------- 2.2 ----------
-add({sec:4,type:"info",title:"Question 2.2 – Les dragées abîmées",html:
- say(`Les dragées sont <b>fragiles</b> 😟 : quand on les transporte, <b>1 % de la commande</b> se casse. Je ne veux pas les jeter ! Je vais les mettre dans la <b>plus petite boîte</b> de mon assortiment et faire <b>30 % de remise</b> dessus.`)+
- `<div class="copy"><b class="t">📝 Consigne du sujet :</b><br>2.2 Calculer : la quantité de dragées abîmées ; le nombre de boîtes à prix remisé ; le prix de vente TTC de la boîte remisée ; la marge unitaire de la boîte à prix remisé. Détailler les calculs et arrondir à deux décimales.</div>`});
-add({sec:4,type:"calc",title:"Quantité de dragées abîmées",docs:["M1"],
- q:"Combien de <b>kg</b> de dragées sont abîmés ?",
- piste:"Quel est le poids total de la commande ? Quel pourcentage est abîmé ? Tu sais déjà calculer un pourcentage (comme pour les réductions).",
- why:"La commande pèse 40 kg et 1 % est abîmé : quantité × pourcentage ÷ 100.",
- formula:"40 × 1 ÷ 100 = {?} kg",ans:[0.4],
- ok:"Bravo ! <b>0,4 kg</b> de dragées sont abîmés."});
-add({sec:4,type:"calc",title:"Passer en grammes",
- q:"Écris <b>0,4 kg</b> en <b>grammes</b> (les boîtes sont en grammes).",
- piste:"Tout à l'heure, tu as fait g → kg. Maintenant c'est le chemin <b>inverse</b> : kg → g. Ton résultat sera plus grand.",
- why:"Des kg vers les g : on <b>multiplie par 1 000</b>.",
- formula:"0,4 × 1 000 = {?} g",ans:[400],
- ok:"Oui ! 0,4 kg = <b>400 g</b> de dragées abîmées."});
-add({sec:4,type:"choice",title:"La plus petite boîte",docs:["A5"],
- q:"Quelle est la <b>plus petite boîte</b> de l'assortiment ?",
- opts:[["🟩 Cube LEGO",0,"Compare les capacités des deux boîtes dans A5."],["🌈 Arc en ciel",1,""]],
- ok:"Oui ! C'est l'<b>Arc en ciel (50 g)</b>, plus petite que le Cube LEGO (100 g)."});
-add({sec:4,type:"calc",title:"Nombre de boîtes à prix remisé",
- q:"Combien de boîtes Arc en ciel peut-on remplir avec les dragées abîmées ?",
- piste:"Tu as 400 g de dragées abîmées. Combien contient une boîte Arc en ciel ? Combien de fois ça « rentre » ?",
- why:"On cherche combien de fois 50 g rentre dans 400 g : on divise.",
- formula:"400 ÷ 50 = {?} boîtes",ans:[8],
- ok:"Bravo ! On fait <b>8 boîtes</b> à prix remisé."});
-add({sec:4,type:"calc",title:"Montant de la remise",
- q:"Calcule le <b>montant de la remise</b> sur une boîte Arc en ciel. <i>Arrondis à 2 décimales.</i>",
- piste:"Quel est le prix de vente TTC normal de l'Arc en ciel (tu l'as calculé en 2.1) ? Quel est le pourcentage de remise ?",
- why:"Remise de 30 % sur 6,36 € : montant × pourcentage ÷ 100 = 1,908 → 1,91.",
- formula:"6,36 × 30 ÷ 100 = {?} €",ans:[1.91,1.908],
- ok:"Bravo ! La remise est de <b>1,91 €</b>."});
-add({sec:4,type:"calc",title:"Prix de vente TTC de la boîte remisée",
- q:"Quel est le nouveau <b>prix TTC</b> de la boîte après la remise ?",
- piste:"Comme pour les réductions des fournisseurs : le prix monte ou descend ?",
- why:"Prix normal − remise.",
- formula:"6,36 − 1,91 = {?} €",ans:[4.45,4.452],
- ok:"Super ! La boîte remisée coûte <b>4,45 € TTC</b> au client."});
-add({sec:4,type:"calc",title:"Prix de vente HT de la boîte remisée",
- q:"Pour calculer la marge, il faut le prix de vente <b>HT</b> de la boîte remisée. <i>Arrondis à 2 décimales.</i>",
- piste:"Tu l'as déjà fait 2 fois en 2.1 : comment passe-t-on du TTC au HT ?",
- why:"PV HT = PV TTC ÷ 1,2. 4,45 ÷ 1,2 = 3,708… → 3,71.",
- formula:"4,45 ÷ 1,2 = {?} €",ans:[3.71,3.708],
- ok:"Bravo ! PV HT de la boîte remisée = <b>3,71 €</b>."});
-add({sec:4,type:"calc",title:"Marge unitaire de la boîte remisée",
- q:"Quelle est la <b>marge unitaire</b> (pour une boîte) de la boîte remisée ?",
- piste:"Le prix d'achat de la boîte change-t-il quand Sabrina fait une remise ? Retrouve le PA HT de l'Arc en ciel en 2.1.",
- why:"Le PA HT ne change pas : 3,18 €. Marge = PV HT − PA HT.",
- formula:"3,71 − 3,18 = {?} €",ans:[0.53],
- ok:"Excellent ! La marge unitaire est de <b>0,53 €</b>. Même avec la remise, Sabrina <b>gagne encore de l'argent</b> au lieu de perdre ces dragées."});
-add({sec:4,type:"recap",title:"Récap de la question 2.2",html:
- `<table>
- <tr><td>Quantité de dragées abîmées</td><td>40 × 1 ÷ 100 = <b>0,4 kg</b> soit 0,4 × 1 000 = <b>400 g</b></td></tr>
- <tr><td>Nombre de boîtes à prix remisé</td><td>Plus petite boîte : Arc en ciel (50 g) → 400 ÷ 50 = <b>8 boîtes</b></td></tr>
- <tr><td>PV TTC de la boîte remisée</td><td>Remise : 6,36 × 30 ÷ 100 = 1,91 € → 6,36 − 1,91 = <b>4,45 €</b></td></tr>
- <tr><td>Marge unitaire</td><td>PV HT : 4,45 ÷ 1,2 = 3,71 € → 3,71 − 3,18 = <b>0,53 €</b></td></tr></table>`});
-
-// ---------- 2.3 ----------
-add({sec:5,type:"info",title:"Question 2.3 – D'autres idées ?",docs:["A7"],html:
- `<div class="copy"><b class="t">📝 Consigne du sujet :</b><br>2.3 Proposer deux autres solutions pour écouler les dragées abîmées. Justifier vos solutions.</div>`+
- say(`Regarde mes <b>publications Facebook</b> (document A7) : elles te donnent des idées de ce que j'ai déjà fait avec des dragées !`)+
- `<div class="tip">📄 Ouvre le document <b>A7</b> et lis les 4 publications. Regarde aussi le nombre de « j'aime » et de partages : quelles publications ont le plus plu ?</div>`});
-add({sec:5,type:"multi",title:"Choisis 2 bonnes solutions",docs:["A7"],exact:2,
- q:"Voici 5 idées pour les dragées abîmées. Choisis <b>exactement 2</b> bonnes solutions.",
- opts:[["🤝 Les donner à une association (ex. : les Restos du Cœur)",1,"don"],["🗑️ Les jeter à la poubelle",0],["😋 Les offrir en dégustation gratuite (en boutique ou lors d'une animation dans une école)",1,"deg"],["🎁 Les offrir en petit cadeau aux clients fidèles ou avec les commandes de mariage",1,"cad"],["🤫 Les mélanger avec les dragées en bon état et les vendre au prix normal",0]],
- hints:["Pose-toi la question : est-ce que c'est honnête avec les clients ? Est-ce que ça gaspille ?","Relis les publications de A7 : que fait déjà Sabrina avec des dragées ?"],
- ok:"Bravo ! Maintenant, il faut <b>justifier</b> tes 2 solutions."});
-add({sec:5,type:"justify",title:"Justifie tes 2 solutions",docs:["A7"]});
-add({sec:5,type:"recap",title:"Récap de la question 2.3",html:
- `<div class="copy"><b class="t">✍️ Exemples de réponses (2 au choix) :</b><br>
- <b>Solution 1 : donner les dragées abîmées à une association</b> (comme les Restos du Cœur).<br>
- Justification : c'est une action anti-gaspillage et solidaire qui donne une bonne image de la boutique. Sabrina l'a déjà fait et sa publication Facebook a bien plu (42 réactions, 6 partages).<br><br>
- <b>Solution 2 : organiser une dégustation gratuite</b> (en boutique ou dans une école).<br>
- Justification : les clients goûtent les dragées, les découvrent et ont envie d'en acheter. La publication sur l'école du Moulin est celle qui a le plus de succès (96 j'aime, 23 commentaires, 17 partages).<br><br>
- <b>Autre solution possible : offrir les dragées en cadeau</b> aux clients fidèles ou avec les commandes de mariage.<br>
- Justification : le client est content, il a envie de revenir : cela fidélise la clientèle.</div>`});
-
-add({sec:6,type:"final"});
-
-/* ================= STATE ================= */
-const st = {i:0,name:"",score:0,done:{},tries:{},sel:{},chosen:[],cp:{},rev:{}};
-const scr = document.getElementById("screen");
-
-function setScore(){document.getElementById("score").textContent="🍬 "+st.score+" bonbon"+(st.score>1?"s":"");}
-function chips(){
-  const cur = S[st.i].sec;
-  document.getElementById("chips").innerHTML = SECTIONS.map((s,k)=>`<span class="chip ${k===cur?'on':(k<cur?'done':'')}">${k<cur?'✓ ':''}${s}</span>`).join("");
-  document.getElementById("bar").style.width = (st.i/(S.length-1)*100)+"%";
+/* ---------- enregistrement en ligne (si l'élève est connecté) ---------- */
+let U=null,DB=null,suivi=false,myId=null,ready=false;
+const clsMsg=t=>{$('#clsBody').innerHTML=`<tr><td colspan="8">${esc(t)}</td></tr>`};
+const info=t=>{$('#clsInfo').textContent=t};
+const SECN={ttc:'HT/TTC',rem:'Remises',off:'Offres',fac:'Facture'};
+const detail=r=>{const a=(r.st&&r.st.ans)||{};return Object.keys(SECN).map(k=>SECN[k]+' : '+D[k].map((q,i)=>{const s=a[k+i];return'Q'+(i+1)+(s?(s.ok?' ✓':s.done?' ✗':' …'):' –')}).join(', ')).join(' | ')};
+const renderCls=docs=>{
+ const rows=docs.map(d=>({id:d.id,...(d.data()||{})})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'fr'));
+ const n=rows.filter(r=>r.id!==myId).length;
+ info(n?n+' élève(s) enregistré(s) en ligne. Mise à jour en direct.':'Aucun élève n’a encore enregistré de travail en ligne (votre propre essai apparaît en italique).');
+ if(!rows.length)return clsMsg('Aucun travail enregistré pour l’instant.');
+ $('#clsBody').innerHTML=rows.map(r=>{const sc=r.scores||{};const dt=r.updated?new Date(r.updated).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  const me=r.id===myId;
+  return`<tr class="${me?'me':''}"><td><details><summary>${esc(r.name||'(sans nom)')}${me?' (vous)':''}</summary>${esc(detail(r))}</details></td>${['flash','ttc','rem','off','fac'].map(k=>`<td class="n">${esc(+sc[k]||0)}</td>`).join('')}<td class="n"><b>${esc(+r.total||0)} / 64</b></td><td class="n">${esc(dt)}</td></tr>`}).join('')};
+async function startSuivi(){
+ if(suivi)return;
+ if(!ready){info('Connexion au suivi en ligne…');clsMsg('Chargement…');return}
+ if(!DB||!U){info('Le suivi en ligne n’est pas disponible : ouvrez la page depuis votre compte Claude (claude.ai).');clsMsg('—');return}
+ let own=false;try{own=await U.isOwner()}catch(e){}
+ if(!own){info('Les résultats ne sont visibles que depuis le compte enseignant propriétaire de la page.');clsMsg('—');return}
+ suivi=true;const tm=setTimeout(()=>info('Le suivi ne répond pas pour le moment. Cliquez sur « Actualiser ».'),10000);
+ DB.collection('copies').onSnapshot(s=>{clearTimeout(tm);renderCls(s.docs)},
+   ()=>{clearTimeout(tm);suivi=false;info('Le suivi s’est interrompu. Cliquez sur « Actualiser ».')})}
+$('#clsRefresh').onclick=async()=>{if(!DB){startSuivi();return}
+ info('Actualisation…');try{const s=await DB.collection('copies').get();renderCls(s.docs);if(!suivi)startSuivi()}catch(e){info('Impossible de lire les résultats pour le moment.')}};
+setTimeout(()=>{if(!ready){ready=true;if(unlocked)startSuivi()}},10000);
+(async()=>{try{
+ if(!window.claude||!claude.use){ready=true;if(unlocked)startSuivi();return}
+ const [user,db]=await Promise.all([claude.use('user'),claude.use('db')]);
+ if(!user||!db){ready=true;if(unlocked)startSuivi();return}
+ U=user;DB=db;
+ const uid=await user.id();myId=uid;
+ if(uid){const ref=db.doc('copies/'+uid);
+  try{const snap=await ref.get();if(snap.exists){const d=snap.data();if(d&&d.st&&(d.st.t||0)>(st.t||0)){st=Object.assign(blank(),JSON.parse(JSON.stringify(d.st)));try{localStorage.setItem('lbshop-calc',JSON.stringify(st))}catch(e){}applyState()}}
+   cloud=ref;status('Enregistrement en ligne activé');if(st.t)push()}catch(e){}}
+ ready=true;if(unlocked)startSuivi();
+}catch(e){ready=true;if(unlocked)startSuivi()}})();
+setLock(unlocked);
 }
-function docBtns(s){
-  if(!s.docs||!s.docs.length) return "";
-  return `<div class="docs"><span>📂 Où trouver l'info :</span>${s.docs.map(d=>`<button class="docbtn" onclick="openDoc('${d}',${JSON.stringify(s.hl||[]).replace(/"/g,"'")})">📄 ${d==="CTX"?"Contexte":d==="M1"?"Situation mission 1":"Document "+d}</button>`).join("")}</div>`;
-}
-function head(s){
-  const n = S.slice(0,st.i+1).filter(x=>x.sec===s.sec).length, tot=S.filter(x=>x.sec===s.sec).length;
-  return `<span class="tag">${SECTIONS[s.sec]} · étape ${n}/${tot}</span><h1>${s.title||""}</h1>`;
-}
-function nav(canNext){
-  return `<div class="btns">${st.i>0?`<button class="btn ghost" onclick="go(-1)">← Retour</button>`:""}
-  <button class="btn next" id="nextBtn" onclick="go(1)" ${canNext?"":"disabled"}>Suivant →</button></div>`;
-}
-function spk(txt){return `<button class="speak" title="Écouter" onclick="speak(this)" data-t="${txt.replace(/<[^>]+>/g,' ').replace(/"/g,'')}">🔊</button>`;}
-function nm(h){return h.replace(/\{name\}/g, st.name||"");}
-
-function render(){
-  const s=S[st.i]; chips(); setScore(); window.scrollTo(0,0);
-  if(s.type==="welcome"){
-    scr.innerHTML = `<div style="text-align:center"><div class="big-emoji">🍬🍫🍭</div>
-    <h1>Mission Dragibonbons</h1><p>Tu vas faire la <b>Mission 1</b> d'un vrai sujet de bac, <b>étape par étape</b>.<br>À chaque bonne réponse, tu gagnes des bonbons 🍬 !</p>
-    <ul class="easy" style="text-align:left;max-width:560px;margin:14px auto">
-    <li>📄 Les boutons <b>jaunes</b> ouvrent les documents (l'info utile est <span class="hl" style="padding:0 4px">surlignée</span>).</li>
-    <li>🧮 La <b>calculatrice</b> est en haut de l'écran.</li>
-    <li>📖 Un mot difficile ? Ouvre le <b>Lexique</b>.</li>
-    <li>🔊 Clique sur le haut-parleur pour <b>écouter</b> la consigne.</li>
-    <li>🤔 Pour chaque calcul, je te donne une <b>piste</b> : à toi de trouver le calcul !</li><li>🆘 Tu bloques ? Demande un <b>coup de pouce</b> (la méthode, puis le calcul à faire)… mais il coûte 1 bonbon.</li><li>❓ Tu te trompes ? Pas grave, tu as <b>3 essais</b>.</li></ul>
-    <p><b>Écris ton prénom :</b></p><input class="name" id="nm" value="${st.name}" placeholder="Ton prénom" onkeydown="if(event.key==='Enter')startGo()">
-    <div class="btns" style="justify-content:center"><button class="btn next" onclick="startGo()">C'est parti ! →</button></div></div>`;
-    return;
-  }
-  if(s.type==="info"||s.type==="recap"){
-    st.done[st.i]=true;
-    scr.innerHTML = head(s)+docBtns(s)+nm(s.html)+nav(true); return;
-  }
-  if(s.type==="calc"){
-    const done=st.done[st.i], cp=st.cp[st.i]||0, rev=st.rev[st.i];
-    const u = s.unit!==undefined ? s.unit : ((s.formula||"").split("{?}")[1]||"").trim();
-    const fAns = s.formula ? s.formula.replace("{?}","<b>"+f(s.ans[0])+"</b>") : "";
-    let h = head(s)+say(s.q+" "+spk(s.q))+docBtns(s);
-    h += `<div class="piste"><b class="t">🤔 Réfléchis</b>${s.piste}</div>`;
-    h += `<div class="answer"><label for="ans">✏️ Ta réponse :</label> <input id="ans" inputmode="decimal" autocomplete="off" ${done?`value="${f(s.ans[0])}" disabled`:`value="${st.draft||""}"`} onkeydown="if(event.key==='Enter')check()"> <span>${u}</span>
-      ${done?"":`<button class="btn main" onclick="check()">✔ Vérifier</button>`}</div>
-      <div class="small-tip">🧮 Sur la calculatrice, la virgule s'écrit avec un point : 62,80 → 62.80</div>`;
-    if(!done){
-      h += `<div class="cps">`;
-      if(cp<1) h += `<button class="cpbtn" onclick="cpo(1)">🆘 Coup de pouce : la méthode <small>(−1 🍬)</small></button>`;
-      else h += meth("Coup de pouce : la méthode", s.why);
-      if(s.formula && cp>=1){
-        if(cp<2) h += `<button class="cpbtn" onclick="cpo(2)">🆘 Coup de pouce : voir le calcul à faire <small>(−1 🍬)</small></button>`;
-        else h += `<div class="formula">${s.formula.replace("{?}","<span class='qm'>?</span>")}<span class="sm">Fais ce calcul à la calculatrice, puis écris le résultat dans la case.</span></div>`;
-      }
-      h += `</div>`;
-    } else {
-      h += meth(rev?"La correction":"Le calcul à écrire sur ta copie", s.why + (fAns?`<div class="formula" style="margin-bottom:0">${fAns}</div>`:""));
-    }
-    h += `<div class="fb" id="fb"></div>`+nav(done);
-    scr.innerHTML = h; st.draft="";
-    if(done){ if(st.lastFb && st.lastFb.i===st.i){showFb(st.lastFb.c,st.lastFb.h);} else showFb("ok","✅ "+s.ok); }
-    else setTimeout(()=>{const e=document.getElementById("ans");e&&e.focus()},50);
-    return;
-  }
-  if(s.type==="choice"||s.type==="multi"){
-    const done=st.done[st.i]; const sel=st.sel[st.i]||[];
-    const multi=s.type==="multi";
-    scr.innerHTML = head(s)+say(s.q+" "+spk(s.q))+docBtns(s)+
-      `<div class="opts">${s.opts.map((o,k)=>`<button class="opt ${done&&o[1]&&(!multi||sel.includes(k)||!s.exact)?'good':''} ${sel.includes(k)&&!done?'sel':''}" onclick="pick(${k})" ${done?"disabled":""}><span class="box">${multi?(sel.includes(k)?'✓':''):String.fromCharCode(65+k)}</span><span>${o[0]}</span></button>`).join("")}</div>`+
-      (multi?`<div class="btns"><button class="btn main" onclick="checkMulti()" ${done?"disabled":""}>✔ Vérifier</button></div>`:"")+
-      `<div class="fb" id="fb"></div>`+nav(done);
-    if(done) showFb("ok","✅ "+s.ok);
-    return;
-  }
-  if(s.type==="justify"){
-    const J={don:{t:"🤝 Donner à une association",o:[["C'est une action anti-gaspillage et solidaire : la boutique a une bonne image (la publication a eu 42 réactions et 6 partages)",1],["Ça rapporte beaucoup d'argent à Sabrina",0]]},
-             deg:{t:"😋 Dégustation gratuite",o:[["Ça rapporte de l'argent tout de suite car les dragées sont vendues",0],["Les clients goûtent, découvrent les dragées et ont envie d'en acheter (la publication de l'école : 96 j'aime, 17 partages)",1]]},
-             cad:{t:"🎁 Cadeau aux clients fidèles / commandes de mariage",o:[["Le client est content et a envie de revenir : on fidélise la clientèle",1],["Le client paie le cadeau en plus",0]]}};
-    const ch = st.chosen.length?st.chosen:["don","deg"];
-    const done=st.done[st.i]; const sel=st.sel[st.i]||{};
-    scr.innerHTML = head(s)+say("Pour chaque solution que tu as choisie, clique sur la <b>bonne justification</b>.")+docBtns(s)+
-      ch.map(c=>`<h2>${J[c].t}</h2><div class="opts">${J[c].o.map((o,k)=>`<button class="opt ${done&&o[1]?'good':''} ${sel[c]===k&&!done?'sel':''}" onclick="pickJ('${c}',${k})" ${done?"disabled":""}><span class="box">${String.fromCharCode(65+k)}</span><span>${o[0]}</span></button>`).join("")}</div>`).join("")+
-      `<div class="btns"><button class="btn main" onclick="checkJ()" ${done?"disabled":""}>✔ Vérifier</button></div><div class="fb" id="fb"></div>`+nav(done);
-    s._J=J; s._ch=ch;
-    if(done) showFb("ok","✅ Parfait ! Tes deux solutions sont bien justifiées.");
-    return;
-  }
-  if(s.type==="final"){
-    const max = S.filter(x=>["calc","choice","multi","justify"].includes(x.type)).length*3;
-    const pct = st.score/max; const stars = pct>=.85?"⭐⭐⭐":pct>=.6?"⭐⭐":"⭐";
-    scr.innerHTML = `<div class="no-print" style="text-align:center"><div class="big-emoji">🎉</div><h1>Mission 1 terminée${st.name?", "+st.name:""} !</h1>
-      <p style="font-size:22px">Tu as gagné <b>${st.score} bonbons</b> sur ${max} possibles ${stars}</p>
-      <p>Voici ta <b>copie modèle</b> : c'est ce qu'il faut écrire sur une copie de bac. Tu peux l'imprimer ou l'enregistrer en PDF.</p>
-      <div class="btns" style="justify-content:center"><button class="btn main" onclick="window.print()">🖨️ Imprimer ma copie</button><button class="btn ghost" onclick="go(-1)">← Retour</button><button class="btn ghost" onclick="restart()">↺ Recommencer</button></div></div>
-      <hr class="no-print" style="margin:24px 0;border:none;border-top:3px dashed var(--line)">
-      <div class="print-only"><b>Nom / Prénom :</b> ${st.name||"……………………"} — Bonbons gagnés : ${st.score}/${max}</div>
-      ${COPY}`;
-  }
-}
-const COPY = `<h2>📝 Ma copie – Mission 1 : Dragibonbons</h2>
-<h3>Activité 1 – Préparer les commandes</h3>
-<p><b>1.1 Prix d'achat HT de 20 kg de dragées aux amandes Avola</b></p>
-<ul class="easy"><li><b>Braquier</b> : 20 × 62,80 = 1 256,00 € → commande ≥ 1 000 € donc remise de 10 % : 1 256 × 10 ÷ 100 = 125,60 € → 1 256,00 − 125,60 = <b>1 130,40 € HT</b></li>
-<li><b>Girard</b> : 20 × 58 = 1 160,00 € → commande ≥ 300 € donc remise de 5 % : 1 160 × 5 ÷ 100 = 58,00 € → 1 160,00 − 58,00 = <b>1 102,00 € HT</b></li>
-<li><b>Réauté</b> : 20 × 58,95 = 1 179,00 € → commande &lt; 1 500 € donc pas de remise → <b>1 179,00 € HT</b></li></ul>
-<p><b>1.2 Choix du fournisseur</b> : Je choisis <b>Braquier</b>. Girard est éliminé car il livre en 10 jours (plus de 7 jours). Braquier livre en 72 h (3 jours) et c'est le moins cher des fournisseurs qui respectent le délai (1 130,40 € HT contre 1 179,00 € HT chez Réauté). De plus, il propose un paiement à 30 jours fin de mois alors que Réauté demande un paiement comptant.</p>
-<h3>Activité 2 – Fixer le prix des dragées</h3>
-<p><b>2.1</b></p>
-<table><tr><th></th><th>Cube LEGO (100 g)</th><th>Arc en ciel (50 g)</th></tr>
-<tr><td>PA HT</td><td>56,52 × 0,05 = 2,83 € ; 40,68 × 0,05 = 2,03 €<br>2,83 + 2,03 + 0,90 = <b>5,76 €</b></td><td>56,52 × 0,025 = 1,41 € ; 40,68 × 0,025 = 1,02 €<br>1,41 + 1,02 + 0,75 = <b>3,18 €</b></td></tr>
-<tr><td>PV TTC</td><td>5,76 × 2 = <b>11,52 €</b></td><td>3,18 × 2 = <b>6,36 €</b></td></tr>
-<tr><td>PV HT</td><td>11,52 ÷ 1,2 = <b>9,60 €</b></td><td>6,36 ÷ 1,2 = <b>5,30 €</b></td></tr>
-<tr><td>Marge</td><td>9,60 − 5,76 = <b>3,84 €</b></td><td>5,30 − 3,18 = <b>2,12 €</b></td></tr></table>
-<p><b>2.2</b></p>
-<ul class="easy"><li>Quantité de dragées abîmées : 40 × 1 ÷ 100 = <b>0,4 kg</b> = 400 g</li>
-<li>Nombre de boîtes (Arc en ciel, 50 g) : 400 ÷ 50 = <b>8 boîtes</b></li>
-<li>PV TTC remisé : 6,36 × 30 ÷ 100 = 1,91 € de remise → 6,36 − 1,91 = <b>4,45 €</b></li>
-<li>Marge unitaire : PV HT = 4,45 ÷ 1,2 = 3,71 € → 3,71 − 3,18 = <b>0,53 €</b></li></ul>
-<p><b>2.3</b></p>
-<ul class="easy"><li><b>Donner les dragées à une association</b> (Restos du Cœur) : action anti-gaspillage et solidaire, bonne image pour la boutique (publication appréciée : 42 réactions, 6 partages).</li>
-<li><b>Organiser une dégustation gratuite</b> (en boutique ou dans une école) : les clients découvrent les dragées et ont envie d'en acheter (publication la plus populaire : 96 j'aime, 17 partages).</li></ul>`;
-
-/* ================= LOGIC ================= */
-function startGo(){st.name=(document.getElementById("nm").value||"").trim();go(1);}
-function go(d){st.i=Math.max(0,Math.min(S.length-1,st.i+d));render();}
-function restart(){Object.assign(st,{i:0,score:0,done:{},tries:{},sel:{},chosen:[],cp:{},rev:{}});render();}
-function showFb(cls,html){const e=document.getElementById("fb");e.className="fb show "+cls;e.innerHTML=html;}
-function win(){
-  const t=st.tries[st.i]||0; const pts=Math.max(0,3-t);
-  st.score+=pts; st.done[st.i]=true;
-  return pts? `<br><b>+${pts} 🍬</b>` : "";
-}
-function unlock(){document.getElementById("nextBtn").disabled=false;}
-function parseNum(v){v=(v||"").replace(/\s|€|kg|g|jours?/gi,"").replace(",",".");return v===""?NaN:Number(v);}
-function fail(s,extra){
-  st.tries[st.i]=(st.tries[st.i]||0)+1; const t=st.tries[st.i];
-  if(t>=3){ st.done[st.i]=true; return "sol"; }
-  return t;
-}
-const noBravo = t => t.replace(/^(Bravo|Oui|Super|Excellent|Exact|Exactement|Parfait)[^!]*!\s*/,'');
-function cpo(n){ st.draft=(document.getElementById("ans")||{}).value||""; st.cp[st.i]=n; st.lastFb=null; render(); }
-function check(){
-  const s=S[st.i]; const raw=document.getElementById("ans").value; const v=parseNum(raw);
-  if(isNaN(v)){showFb("ko","✏️ Écris un nombre dans la case.");return;}
-  const cp=st.cp[st.i]||0;
-  if(s.ans.some(a=>Math.abs(a-v)<0.006)){
-    const t=st.tries[st.i]||0; const pts=Math.max(1,3-t-cp);
-    st.score+=pts; st.done[st.i]=true;
-    st.lastFb={i:st.i,c:"ok",h:"✅ "+s.ok+`<br><b>+${pts} 🍬</b>`+(cp?` <small>(coup de pouce utilisé)</small>`:"")};
-    render(); return;
-  }
-  st.tries[st.i]=(st.tries[st.i]||0)+1; const t=st.tries[st.i];
-  if(t>=3){ st.done[st.i]=true; st.rev[st.i]=true;
-    st.lastFb={i:st.i,c:"sol",h:`💡 Ce n'est pas grave ! Regarde bien la correction ci-dessus pour comprendre.<br>${noBravo(s.ok)}`};
-    render(); return; }
-  let msg="❌ Ce n'est pas encore ça. ";
-  if(cp<1) msg+="Relis la piste « Réfléchis ». Si tu bloques, demande le <b>coup de pouce</b> 🆘.";
-  else if(s.formula && cp<2) msg+="Relis la méthode. Tu peux aussi demander à <b>voir le calcul à faire</b> 🆘.";
-  else msg+="Vérifie ce que tu as tapé sur la calculatrice (la virgule = un point) et l'arrondi.";
-  msg+=`<br><small>Encore ${3-t} essai${3-t>1?"s":""} avant la correction.</small>`;
-  showFb("ko",msg);
-}
-function pick(k){
-  const s=S[st.i]; if(st.done[st.i]) return;
-  if(s.type==="multi"){ const a=st.sel[st.i]||[]; st.sel[st.i]=a.includes(k)?a.filter(x=>x!==k):[...a,k];
-    document.querySelectorAll(".opt").forEach((b,j)=>{const on=st.sel[st.i].includes(j);b.classList.toggle("sel",on);b.querySelector(".box").textContent=on?"✓":""});
-    return; }
-  const o=s.opts[k]; const btns=document.querySelectorAll(".opt");
-  if(o[1]){ btns.forEach((b,j)=>{b.disabled=true;if(s.opts[j][1])b.classList.add("good")});
-    const p=win(); showFb("ok","✅ "+s.ok+p); unlock(); return; }
-  btns[k].classList.add("bad"); btns[k].disabled=true;
-  const r=fail(s);
-  if(r==="sol"){ btns.forEach((b,j)=>{b.disabled=true;if(s.opts[j][1])b.classList.add("good")}); showFb("sol","💡 La bonne réponse est en vert. "+noBravo(s.ok)); unlock(); }
-  else showFb("ko","❌ "+(o[2]||"Ce n'est pas la bonne réponse.")+" Essaie encore !");
-}
-function checkMulti(){
-  const s=S[st.i]; const sel=st.sel[st.i]||[];
-  if(!sel.length){showFb("ko","✏️ Coche au moins une réponse.");return;}
-  const wrong=sel.filter(k=>!s.opts[k][1]); const good=sel.filter(k=>s.opts[k][1]);
-  const need = s.exact|| s.minOk || s.opts.filter(o=>o[1]).length;
-  let ok = !wrong.length && (s.exact? sel.length===s.exact : good.length>=need);
-  const btns=document.querySelectorAll(".opt");
-  if(ok){
-    if(s.exact) st.chosen = good.map(k=>s.opts[k][2]);
-    btns.forEach((b,j)=>{b.disabled=true;b.classList.remove("sel");if(sel.includes(j))b.classList.add("good")});
-    const p=win(); showFb("ok","✅ "+s.ok+p); unlock(); return;
-  }
-  let msg = wrong.length? `❌ Attention, ${wrong.length>1?"certaines cases cochées sont fausses":"une case cochée est fausse"}.` :
-            s.exact&&sel.length!==s.exact? `❌ Il faut choisir exactement ${s.exact} réponses.` : `❌ Il manque une bonne réponse.`;
-  if(s.exact&&sel.length!==s.exact&&!wrong.length){showFb("ko",msg);return;}
-  const r=fail(s);
-  if(r==="sol"){
-    if(s.exact) st.chosen = s.opts.map((o,k)=>o[1]?o[2]:null).filter(Boolean).slice(0,2);
-    btns.forEach((b,j)=>{b.disabled=true;b.classList.remove("sel");if(s.opts[j][1])b.classList.add("good");else if(sel.includes(j))b.classList.add("bad")});
-    showFb("sol","💡 Les bonnes réponses sont en vert. "+noBravo(s.ok)); unlock();
-  } else showFb("ko",msg+`<br>👉 <b>Indice ${r} :</b> ${s.hints[r-1]}`);
-}
-function pickJ(c,k){ if(st.done[st.i])return; st.sel[st.i]=Object.assign(st.sel[st.i]||{},{[c]:k}); render(); }
-function checkJ(){
-  const s=S[st.i]; const sel=st.sel[st.i]||{};
-  if(s._ch.some(c=>sel[c]===undefined)){showFb("ko","✏️ Choisis une justification pour chaque solution.");return;}
-  const ok=s._ch.every(c=>s._J[c].o[sel[c]][1]);
-  if(ok){const p=win();render();document.getElementById("fb").innerHTML+=p;return;}
-  const r=fail(s);
-  if(r==="sol"){render();showFb("sol","💡 Les bonnes justifications sont en vert : elles expliquent ce que <b>la boutique gagne</b> (image, nouveaux clients, fidélité).");}
-  else showFb("ko","❌ Une justification n'est pas bonne. 👉 Une bonne justification explique ce que la solution <b>apporte à la boutique ou aux clients</b>, sans gagner d'argent sur des dragées abîmées.");
-}
-
-/* ================= MODALS ================= */
-function openDoc(k,hl){
-  const d=DOCS[k]; document.getElementById("mcontent").innerHTML=`<h3><span class="dochead">${k==="CTX"||k==="M1"?"Sujet":k}</span>${d.t}</h3>${(hl&&hl.length)?'<div class="tip">🖍️ L\'information utile est surlignée en jaune.</div>':''}${d.h}`;
-  (hl||[]).forEach(h=>document.querySelectorAll(`#mcontent [data-hl="${h}"]`).forEach(e=>e.classList.add("hl")));
-  document.getElementById("modal").classList.add("show");
-}
-function openGlossary(){document.getElementById("mcontent").innerHTML=GLOSSARY;document.getElementById("modal").classList.add("show");}
-function closeModal(){document.getElementById("modal").classList.remove("show");}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
-
-/* ================= SPEECH ================= */
-function speak(b){
-  if(!("speechSynthesis" in window))return; speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(b.dataset.t.replace(/×/g," fois ").replace(/÷/g," divisé par ").replace(/−/g," moins "));
-  u.lang="fr-FR"; u.rate=.9; speechSynthesis.speak(u);
-}
-
-/* ================= CALCULATOR ================= */
-let cexp="";
-function toggleCalc(){document.getElementById("calc").classList.toggle("show");}
-function ck(k){
-  const s=document.getElementById("cscr");
-  if(k==="C")cexp=""; else if(k==="back")cexp=cexp.slice(0,-1);
-  else if(k==="="){ try{ if(/^[0-9+\-*/. ]+$/.test(cexp)){ let r=Function("return ("+cexp+")")(); r=Math.round(r*1e6)/1e6; cexp=String(r);} }catch(e){cexp="";s.textContent="Erreur";return;} }
-  else cexp+=k;
-  s.textContent=(cexp||"0").replace(/\*/g,"×").replace(/\//g,"÷").replace(/\./g,",");
-}
-
-render();
 </script>
 </body>
 </html>
